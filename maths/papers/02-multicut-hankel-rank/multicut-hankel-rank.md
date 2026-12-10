@@ -1,6 +1,6 @@
 # Multi-Cut Hankel-Rank Lower Bounds in the Free Projection Algebra via Ramanujan Hypergraphs and Partition Rank
 
-**Nessa Labs Research** — December 2026  
+**Saurav Panthee** — December 2026  
 *LaTeX source:* [`multicut-hankel-rank.tex`](multicut-hankel-rank.tex) · *Lean 4 proofs:* [`../../lean/MathFormalization/`](../../lean/MathFormalization/) · *Python scripts:* [`../../experiments/`](../../experiments/)
 
 ---

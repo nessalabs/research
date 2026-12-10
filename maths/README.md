@@ -71,16 +71,16 @@ Or run individual scripts:
 ## Citation
 
 ```bibtex
-@misc{nessalabs2026genus,
+@misc{panthee2026genus,
   title  = {The Topological Genus Barrier for Higher-Order Free Probability on 3-XOR-SAT and 3-SAT},
-  author = {Nessa Labs Research},
+  author = {Saurav Panthee},
   year   = {2026},
   url    = {https://github.com/nessalabs/research}
 }
 
-@misc{nessalabs2026multicut,
+@misc{panthee2026multicut,
   title  = {Multi-Cut Hankel-Rank Lower Bounds in the Free Projection Algebra via Ramanujan Hypergraphs and Partition Rank},
-  author = {Nessa Labs Research},
+  author = {Saurav Panthee},
   year   = {2026},
   url    = {https://github.com/nessalabs/research}
 }

@@ -1,6 +1,6 @@
 # The Topological Genus Barrier for Higher-Order Free Probability on 3-XOR-SAT and 3-SAT
 
-**Nessa Labs Research** — December 2026  
+**Saurav Panthee** — December 2026  
 *LaTeX source:* [`genus-barrier.tex`](genus-barrier.tex) · *Lean 4 proofs:* [`../../lean/MathFormalization/StallingsCollapse.lean`](../../lean/MathFormalization/StallingsCollapse.lean) · *Python scripts:* [`../../experiments/`](../../experiments/)
 
 ---

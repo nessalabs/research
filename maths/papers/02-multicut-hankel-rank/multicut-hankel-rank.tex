@@ -24,7 +24,7 @@
 
 \title{Multi-Cut Hankel-Rank Lower Bounds in the Free Projection Algebra\\
 via Ramanujan Hypergraphs and Partition Rank}
-\author{Nessa Labs Research}
+\author{Saurav Panthee}
 \date{December 2026}
 
 \begin{document}
@@ -198,6 +198,9 @@ All theorems are verified in \texttt{maths/experiments/} (\texttt{commutator\_ra
   \item Explicit simple Margulis--Gabber--Galil expanders~\cite{Margulis1973,GabberGalil1981} (max degree $8$ after removing self-loops/multi-edges; $n = 100, 225, 400, 900$, $k=3$): zero stray hyperedges in $V(M')$ across $5$ sampled balanced $3$-partitions per $n$, with mean induced matching sizes $\bar{m} = 2.2, 3.6, 7.2, 15.8$ (minimums $2, 3, 6, 14$, giving $\prank_3^\C \ge 2^{14}$ on all $5$ sampled partitions at $n=900$).
   \item Lean~4.36.0 machine verification (\texttt{lake clean \&\& lake build \&\& lake env lean AxiomAudit.lean}): all helper lemmas in \texttt{MinimalSplitAtom.lean}, \texttt{SL2Diagonalization.lean}, \texttt{EulerAndAlternation.lean}, and \texttt{StutterFreeInversion.lean} compile with zero \texttt{sorry}s and only standard Lean~4 kernel axioms.
 \end{itemize}
+
+\paragraph{Code Availability and Acknowledgments.}
+All Lean~4.36.0 formalization files (\texttt{maths/lean/}) and reproducible Python verification scripts (\texttt{maths/experiments/}) are publicly available under the MIT License at \url{https://github.com/nessalabs/research}. AI coding and proof assistants were used during exploratory computation, Lean~4 formalization, and manuscript preparation; the author takes full responsibility for all mathematical statements, proofs, code, and citations in this work.
 
 \begin{thebibliography}{99}
 \bibitem{AlonMaass1988} N.~Alon and W.~Maass, \emph{Meanders and their applications in lower bounds arguments}, J.~Comput.\ System Sci.\ \textbf{37}(2):118--129, 1988.
