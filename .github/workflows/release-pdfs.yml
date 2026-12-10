@@ -1,0 +1,75 @@
+name: Build & Release Paper PDFs
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "maths/papers/**/*.tex"
+      - ".github/workflows/release-pdfs.yml"
+    tags:
+      - "v*"
+  workflow_dispatch:
+    inputs:
+      release_tag:
+        description: "Optional tag name to publish a GitHub Release (e.g. v0.1.0). Leave empty to only build PDF artifacts."
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+
+jobs:
+  build-and-release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Compile Paper 1 (Topological Genus Barrier)
+        uses: xu-cheng/latex-action@v3
+        with:
+          root_file: genus-barrier.tex
+          working_directory: maths/papers/01-genus-barrier
+          args: -pdf -interaction=nonstopmode -file-line-error
+
+      - name: Compile Paper 2 (Multi-Cut Hankel-Rank Lower Bounds)
+        uses: xu-cheng/latex-action@v3
+        with:
+          root_file: multicut-hankel-rank.tex
+          working_directory: maths/papers/02-multicut-hankel-rank
+          args: -pdf -interaction=nonstopmode -file-line-error
+
+      - name: Collect release PDFs
+        run: |
+          mkdir -p dist
+          cp maths/papers/01-genus-barrier/genus-barrier.pdf dist/01-genus-barrier.pdf
+          cp maths/papers/02-multicut-hankel-rank/multicut-hankel-rank.pdf dist/02-multicut-hankel-rank.pdf
+          ls -lh dist/
+
+      - name: Upload PDFs as workflow artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: research-papers-pdf
+          path: dist/*.pdf
+
+      - name: Publish GitHub Release
+        if: startsWith(github.ref, 'refs/tags/v') || inputs.release_tag != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG_NAME: ${{ startsWith(github.ref, 'refs/tags/v') && github.ref_name || inputs.release_tag }}
+        run: |
+          if gh release view "$TAG_NAME" >/dev/null 2>&1; then
+            gh release upload "$TAG_NAME" dist/*.pdf --clobber
+          else
+            gh release create "$TAG_NAME" dist/*.pdf \
+              --title "Nessa Labs Research $TAG_NAME" \
+              --notes "$(cat <<'EOF'
+          Compiled PDF manuscripts from `nessalabs/research`:
+
+          - **`01-genus-barrier.pdf`** — *The Topological Genus Barrier for Higher-Order Free Probability on 3-XOR-SAT and 3-SAT*
+          - **`02-multicut-hankel-rank.pdf`** — *Multi-Cut Hankel-Rank Lower Bounds in the Free Projection Algebra via Ramanujan Hypergraphs and Partition Rank*
+
+          All Lean 4.36.0 proofs (`maths/lean/`) and reproducible Python verification scripts (`maths/experiments/`) are included in the source archive.
+          EOF
+          )"
+          fi
