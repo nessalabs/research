@@ -78,7 +78,7 @@ Let $W_{\mathrm{sf}} \subset \{g_1,\dots,g_n\}^*$ be the set of stutter-free wor
 
 For $w \in W_{\mathrm{sf}}$, let $S(w) \subseteq [n]$ be the set of variables occurring with odd multiplicity in $w$, let $w_0(S)$ be the strictly increasing word for $S$, and let $\inv(w) := \#\{(p,q) : p < q,\ w_p > w_q\}$ be the inversion count of $w$. For $f: \{0,1\}^n \to \C$, its Fourier expansion is $f(x) = \sum_{S \subseteq [n]} \hat{f}(S) (-1)^{\sum_{i\in S} x_i}$ with canonical lift $\tilde{f}_0 = \sum_S \hat{f}(S) w_0(S)$. For a cut $(A,B)$ of $[n]$, define the communication matrix $\Comm_{A,B}(f) \in \C^{2^{|A|}\times 2^{|B|}}$ by $\Comm_{A,B}(f)_{x_A, x_B} := f(x_A, x_B)$, and its Fourier-basis counterpart $M_{A,B}(f) \in \C^{2^{|A|}\times 2^{|B|}}$ by $M_{A,B}(f)_{S_A, S_B} := \hat{f}(S_A \sqcup S_B)$; with unnormalized Hadamard matrices $(H_{2^k})_{S,x} = (-1)^{\langle S, x\rangle}$, we have $M_{A,B}(f) = 2^{-n} H_{2^{|A|}} \Comm_{A,B}(f) H_{2^{|B|}}$, so $\rank(\Comm_{A,B}(f)) = \rank(M_{A,B}(f))$. Let $b_{A,B}(w) := \#\{p : w_p \in B,\ w_{p+1} \in A\}$ be the number of $B \to A$ switches, and $b_{A,B}(\tilde{f}) := \max_{w \in \supp(\tilde{f})} b_{A,B}(w)$. For a prefix cut $A_t = \{1,\dots,t\}, B_t = \{t+1,\dots,n\}$, we abbreviate $\Comm_t(f) := \Comm_{A_t,B_t}(f)$ and $b_t(\tilde{f}) := b_{A_t,B_t}(\tilde{f})$.
 
-\begin{theorem}[Alternation-Depth Rank Stability in $\C[\Z_2^{*n}]$]
+\begin{theorem}[Alternation-Depth Rank Stability in {$\C[\Z_2^{*n}]$}]
 \label{thm:single-cut}
 For every $f: \{0,1\}^n \to \C$, every cut $(A,B)$ of $[n]$, and every lift $\tilde{f} \in \tilde{f}_0 + \mathfrak{c}_n$ with finite support, $R := \rank(H_{\mathrm{nc}}(\tilde{f}))$, and $b := b_{A,B}(\tilde{f})$,
 \[
