@@ -1,0 +1,6 @@
+name = "MathFormalization"
+version = "0.1.0"
+defaultTargets = ["MathFormalization"]
+
+[[lean_lib]]
+name = "MathFormalization"

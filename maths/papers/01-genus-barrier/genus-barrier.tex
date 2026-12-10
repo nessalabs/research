@@ -1,0 +1,275 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\cl}{\operatorname{cl}}
+\newcommand{\Wg}{\operatorname{Wg}}
+\newcommand{\Area}{\operatorname{Area}_{\mathrm{comm}}}
+\newcommand{\dual}{d_{\mathrm{dual}}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\supp}{\operatorname{supp}}
+
+\title{The Topological Genus Barrier for Higher-Order Free Probability\\
+on 3-XOR-SAT and 3-SAT}
+\author{Nessa Labs Research}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We establish a sharp topological barrier against random-matrix and higher-order free-probability relaxations of sparse constraint satisfaction problems (3-XOR-SAT and 3-SAT). Embedding Boolean variables as $d\times d$ Haar-random traceless involutions $g_i = U_i D U_i^*$ ($g_i^2 = I_d$) in the free product group $G_n = \Z_2^{*n}$, we combine classical surface-genus characterizations of commutator length (Culler~1981; Cohn--Lempel~1972) and unitary Weingarten genus expansions (Collins--\'Sniady~2006; Magee--Puder~2019) with a new \emph{Stallings Parallel-Path Collapse Theorem}.
+
+Our main results are fourfold:
+\begin{enumerate}
+  \item \textbf{Universal Multi-Use Genus Barrier (Tanner Girth $\ge 10$):} For any linear 3-uniform hypergraph $\Phi = (V,\mathcal{E})$ whose bipartite Tanner graph $T(\Phi)$ has girth at least $10$ (equivalently, Berge girth $\ge 5$), \emph{every} parity-contradiction word $W \in K_{\mathrm{all}}(\Phi) \cap [G_n, G_n]$ with non-empty odd clause support $S(W) \neq \emptyset$ (of arbitrary length, allowing unlimited clause repetitions and variable permutations) satisfies
+  \[
+    g_{\min}(W) = \cl_{\Z_2^{*n}}(W) \;\ge\; \left\lceil \frac{\dual(\Phi)+6}{12} \right\rceil.
+  \]
+  \item \textbf{Sharp Girth-$8$ vs.\ Girth-$10$ Phase Transition:} The girth-$10$ hypothesis is best possible: the cubic Prism family $P_k = C_k \square K_2$ ($k \ge 4$) has Tanner girth $8$ and linear dual distance $\dual(P_k) = 2k = \frac{2}{3}n$, yet admits an explicit parity-contradiction witness with $g_{\min}(P_k) = \cl_{G_n}(P_k) = 1$ for all $k$.
+  \item \textbf{Linear-Order Topological Blindness in the $1/d^{2g}$ Genus Expansion:} On girth-$\ge 10$ families with $\dual(\Phi) = \Omega(n)$ (such as high-girth cubic expander graphs or Sipser--Spielman Tanner codes), every moment $\E[\frac{1}{d}\Tr(H_\Phi(s)^k)]$ of both the 3-XOR-SAT Hamiltonian and its 4-clause palindromic 3-SAT encoding has identical formal $d^{-2g}$ Laurent coefficients between satisfiable and unsatisfiable sign assignments through genus $g < \lceil(\dual(\Phi)+6)/12\rceil = \Omega(n)$, so for fixed $n, k$ the moment discrepancy is $O_{n,k}(d^{-2\lceil(\dual(\Phi)+6)/12\rceil})$ as $d \to \infty$.
+  \item \textbf{Quadratic Commutator-Filling Area on Expanders:} On any $d$-regular Tseitin expander with $d = O(1)$ and Cheeger constant $h(G) = \omega(n^{-1/2})$ ($n = |E|$), every single-use Tseitin contradiction word requires van Kampen commutator-filling area $\Area(W) = \Omega(h(G)^2 n^2)$, separating expansion-driven area from girth-driven genus (witnessed by the graph-girth-$6$, Tanner-girth-$12$ 2D hexagonal torus, where $\cl = \Theta(n)$ while $\Area = \Theta(n^{3/2})$).
+\end{enumerate}
+The core 2-step girth-$10$ Stallings collapse obstructions (both double-clause and mixed spoke-vs-clause steps) are machine-verified in Lean~4.36.0 with zero \texttt{sorry}s and zero custom axioms, and all Weingarten rational functions, Stallings collapse bounds, and finite-$d$ Monte Carlo checks are accompanied by reproducible Python verification scripts.
+\end{abstract}
+
+\section{Introduction}
+A central theme in algebraic and spectral complexity is understanding how non-commutative matrix relaxations interact with Boolean constraint satisfaction problems (CSPs). Lifting $\pm 1$ Boolean variables $x_1,\dots,x_n \in \Z_2^n$ to non-commuting involutions $g_1,\dots,g_n$ generating the $n$-fold free product $G_n := \Z_2^{*n} = \langle g_1,\dots,g_n \mid g_i^2 = 1\rangle$ reveals a striking three-level hierarchy:
+\begin{itemize}
+  \item \textbf{Level 1 (Completely Free, $L(\Z_2^{*n})$, $d\to\infty$):} Deciding non-trivial relations in the clause subgroup is in $\mathsf{P}$ via Stallings folding, and completely solves 2-XOR-SAT via moments (Proposition~\ref{prop:k2-vs-k3}), yet becomes $100\%$ spectrally blind to every linear 3-uniform hypergraph.
+  \item \textbf{Level 2 (Locally Commuting / Quantum qLDPC):} Enforcing $[g_a,g_b]=1$ within clauses sees planar $K_4$, misses non-planar Mermin--Peres $K_{3,3}$ (Arkhipov~\cite{Arkhipov2012}), and overshoots $\mathsf{NP}$ to $\mathsf{RE}$-completeness (Slofstra~\cite{Slofstra2019}).
+  \item \textbf{Level 3 (Classical Commuting, $\Z_2^n$, $d=1$):} $\mathsf{P}$ for 2-SAT and XOR-SAT, $\mathsf{NP}$-complete for 3-SAT.
+\end{itemize}
+
+This paper analyzes the \emph{finite-$d$ topological transition} between Level~1 and Level~3 via the $1/d^{2g}$ genus expansion of $d\times d$ Haar-random traceless involutions $g_i = U_i D U_i^*$. In the planar ($g=0$) free-probability limit, linear 3-XOR-SAT and its 4-clause 3-SAT encoding are completely invisible because the Stallings core of the clause subgroup is a free group $F_{3m}$. We ask: \emph{at what surface genus $g_{\min}(\Phi)$ does a finite-$d$ random-matrix trace first detect an unsatisfiable 3-XOR-SAT or 3-SAT instance?}
+
+\paragraph{Relation to prior work.}
+We carefully separate classical background from our new contributions:
+\begin{itemize}
+  \item \emph{Background:} The topological characterization of commutator length in free groups via orientable surfaces is due to Culler~\cite{Culler1981}, the $\F_2$-rank ribbon-graph formula is due to Cohn--Lempel~\cite{CohnLempel1972}, and stable commutator length in free products is developed by Calegari~\cite{Calegari2009} and Chen~\cite{Chen2018}; the exact identity $\cl_{\Z_2^{*n}}(W) = g_{\mathrm{rib}}(W)$ follows by gluing bigons along $g_i^2 = 1$ relations. The $1/d^{2g}$ Weingarten genus expansion of unitary word measures is established by Collins--\'Sniady~\cite{CollinsSniady2006}, Magee--Puder~\cite{MageePuder2019}, and Grassmannian Weingarten calculus~\cite{Collins2005,Matsumoto2013} (noting $g_i = 2P_i - I_d$ for $P_i \in \mathrm{Gr}(d/2,d)$), with strong asymptotic freeness of independent Haar-unitarily-conjugated deterministic matrices established by Collins--Male~\cite{CollinsMale2014} (building on Haagerup--Thorbj{\o}rnsen~\cite{HaagerupThorbjornsen2005}).
+  \item \emph{New contributions:} (1)~The \textbf{Girth-10 Stallings Parallel-Path Collapse Theorem} (Theorem~\ref{thm:girth10}), proving a universal multi-use linear lower bound $g_{\min}(W) = \cl_{\Z_2^{*n}}(W) \ge \lceil(\dual(\Phi)+6)/12\rceil = \Omega(n)$ on high-girth 3-XOR-SAT and 3-SAT instances; (2)~the \textbf{sharp girth-$8$ vs.\ girth-$10$ phase transition} witnessed by the Prism family $P_k$ (Theorem~\ref{thm:prism}); (3)~the resulting \textbf{linear-order topological blindness in the $1/d^{2g}$ genus expansion} (Corollary~\ref{cor:blindness}) as a non-commutative topological analogue of $\Omega(n)$ Resolution/SoS lower bounds~\cite{BenSassonWigderson2001,Grigoriev2001,Schoenebeck2008}; and (4)~the \textbf{quadratic commutator-filling area theorem} $\Area(W) = \Omega(h(G)^2 n^2)$ separating Cheeger expansion from girth (Theorem~\ref{thm:quadratic-area}).
+\end{itemize}
+
+\paragraph{Scope of Lean~4 formalization.}
+Our companion Lean~4.36.0 project (\texttt{maths/lean/}) machine-verifies the core 2-step girth-$10$ Stallings parallel-path collapse lemmas (\texttt{typeT\_two\_step\_impossible}, \texttt{typeT\_step1\_no\_shared\_clause}, and \texttt{typeS\_no\_escape\_step} in \texttt{MathFormalization/StallingsCollapse.lean}) with zero \texttt{sorry}s and zero custom axioms. The Weingarten expansion, multi-step Euler-characteristic reduction, and expander-graph bounds are proved analytically below and verified numerically via reproducible Python scripts.
+
+\section{Preliminaries and Background}
+
+Let $G_n = \Z_2^{*n} = \langle g_1,\dots,g_n \mid g_i^2 = 1\rangle$, with abelianization $\pi_{\mathrm{ab}}: G_n \twoheadrightarrow \Z_2^n$ and commutator subgroup $[G_n, G_n] = \ker(\pi_{\mathrm{ab}})$. A word $W = g_{i_1}\cdots g_{i_L}$ lies in $[G_n, G_n]$ iff every generator $g_x$ occurs with even multiplicity $m_x = |I_x|$, where $I_x = \{t \in [L] : i_t = x\}$ and $E = L/2$. Let $\mathcal{M}(W) = \prod_{x=1}^n \mathcal{P}_2(I_x)$ denote the set of same-generator perfect matchings of $[L]$, and let $\gamma = (1\ 2\ \cdots\ L) \in S_L$.
+
+\begin{proposition}[Classical Surface/Ribbon-Graph Identity; Culler~\cite{Culler1981}, Cohn--Lempel~\cite{CohnLempel1972}]
+\label{prop:culler}
+For every non-empty word $W \in [G_n, G_n]$ of length $L = 2E \ge 2$, its commutator length equals its minimum orientable ribbon-graph genus:
+\[
+  \cl_{G_n}(W) := \min\left\{ g \ge 0 : W = \prod_{r=1}^g [a_r, b_r] \text{ in } G_n \right\}
+  = g_{\mathrm{rib}}(W)
+  := \min_{M \in \mathcal{M}(W)} \frac{1 + E - \#(\gamma \mu_M)}{2}
+  = \min_{M \in \mathcal{M}(W)} \frac{1}{2}\rank_{\F_2}(A(M)),
+\]
+where $\mu_M$ is the matching involution and $A(M) \in \F_2^{E\times E}$ is the adjacency matrix of the chord-intersection graph $I(M)$ on $S^1$. (By convention, $\cl_{G_n}(1) = g_{\mathrm{rib}}(1) = 0$.)
+\end{proposition}
+
+\subsection{3-XOR-SAT, 3-SAT, and Free-Probability Blindness at $g=0$}
+Let $\Phi = (V, \mathcal{E})$ be a $3$-uniform hypergraph on $n = |V|$ variables with $m = |\mathcal{E}|$ clauses $C_j = \{a_j, b_j, c_j\}$ and sign vector $s \in \{\pm 1\}^m$. We say $\Phi$ is \emph{linear} if $|C_j \cap C_{j'}| \le 1$ for all $j \neq j'$, and denote its bipartite Tanner graph by $T(\Phi)$ and its $\F_2$ dual distance by
+\[
+  \dual(\Phi) := \min\left\{ |S| : \emptyset \neq S \subseteq \mathcal{E},\; \sum_{j \in S} \mathbf{1}_{C_j} \equiv 0 \pmod{2} \right\}.
+\]
+Define the clause subgroup $K_{\mathrm{all}}(\Phi) := \langle g_{\pi(a)} g_{\pi(b)} g_{\pi(c)} : \{a,b,c\} \in \mathcal{E},\ \pi \in S_3 \rangle \le G_n$, and the self-adjoint 3-XOR-SAT Hamiltonian $H_\Phi(s) := \sum_{j=1}^m \frac{1 - s_j W_j}{2}$ for any $W_j = \sum_{\pi\in S_3} \alpha_{j,\pi} g_{\pi(a_j)} g_{\pi(b_j)} g_{\pi(c_j)}$ with $\alpha_{j,(a,b,c)} = \overline{\alpha_{j,(c,b,a)}}$ (so $W_j = W_j^*$). In $\C[G_n]$, the 4-clause palindromic 3-SAT encoding of $x_a x_b x_c = s_j$ using $P_x^{(b)} = \frac{1 + (-1)^b g_x}{2}$ satisfies the exact algebraic identity
+\begin{equation}\label{eq:3sat-collapse}
+  \sum_{\substack{b_a,b_b,b_c \in \{0,1\}\\ (-1)^{b_a+b_b+b_c} \neq s_j}}
+  P_a^{(b_a)} P_b^{(b_b)} P_c^{(b_c)} P_b^{(b_b)} P_a^{(b_a)}
+  \;=\; \frac{1}{2} - \frac{s_j}{8}\bigl(g_a g_b g_c + g_a g_c g_b + g_b g_c g_a + g_c g_b g_a\bigr)
+  \;\in\; L(K_{\mathrm{all}}(\Phi)).
+\end{equation}
+Hence the self-adjoint 3-SAT Hamiltonian $H_\Phi^{\mathrm{3SAT}}(s)$ lies directly inside the algebra generated by $K_{\mathrm{all}}(\Phi)$.
+
+\begin{proposition}[Linear-Hypergraph Free-Probability Blindness at $g=0$ vs.\ $k=2$]
+\label{prop:k2-vs-k3}
+\begin{enumerate}
+  \item If $\Phi$ is a linear 3-uniform hypergraph, the Stallings graph $\Gamma_\star(\Phi)$ of $K_{\mathrm{all}}(\Phi)$ has base vertex $v_0$, one spoke $(v_0, u_x)$ labeled $x$ per used variable, and three disjoint triangle edges $(u_a,u_b)_c, (u_b,u_c)_a, (u_c,u_a)_b$ per clause. Linearity ensures $\Gamma_\star(\Phi)$ is already folded with zero loops, so $K_{\mathrm{all}}(\Phi) \cong F_{3m}$ is free. Consequently, for all $s, s' \in \{\pm 1\}^m$, assigning sign $\epsilon_j = s'_j / s_j$ to the three triangle edges of $C_j$ defines a trace-preserving $*$-automorphism of $L(K_{\mathrm{all}}(\Phi)) \subset L(G_n)$ mapping $H_\Phi(s) \mapsto H_\Phi(s')$ (and $H_\Phi^{\mathrm{3SAT}}(s) \mapsto H_\Phi^{\mathrm{3SAT}}(s')$). All moments, free cumulants, $C^*_r$-spectra, and Voiculescu free entropies coincide identically at $g=0$.
+  \item By contrast, for every 2-XOR-SAT instance on a connected graph $G=(V,E)$ ($n\ge 3$) with $H_\Phi(s) = \frac{1}{4}\sum_{(u,v)\in E}(g_u - s_{uv}g_v)^2 = \frac{1}{2}\sum_{(u,v)\in E}(1 - s_{uv} g_u g_v)$, $\Phi$ is satisfiable iff $\tau(H_\Phi(s)^k) = \tau(H_\Phi(\mathbf{1})^k)$ for all $k\le n$; if unsatisfiable with shortest frustrated cycle length $L$ and $N_{\mathrm{frust}}(L)$ such cycles, the first moment discrepancy occurs at $k=L$ and equals $(-1)^{L+1} L \cdot N_{\mathrm{frust}}(L) / 4^{L-1} \neq 0$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+Part~(1) is proved inline above. For Part~(2), expand $H_\Phi(s)^k = 2^{-k}\sum_{e_1,\dots,e_k}(1 - s_{e_1}g_{u_1}g_{v_1})\cdots(1 - s_{e_k}g_{u_k}g_{v_k})$ and apply the canonical free trace $\tau(w) = \mathbf{1}_{w=1}$ in $G_n$. A product of edge words $(g_{u_1}g_{v_1})\cdots(g_{u_r}g_{v_r})$ reduces to $1$ in $G_n$ iff its edges form a closed walk in $G$ that traverses each edge an even number of times (in which case $\prod s_{e_t} = +1$ identically) or wraps around a simple cycle of $G$. Thus for $k < L$, no frustrated cycle can be traversed, so $\tau(H_\Phi(s)^k) = \tau(H_\Phi(\mathbf{1})^k)$. At $k = L$, since each undirected edge contributes $\frac{1}{2}(1 - \frac{s_e}{2}(g_u g_v + g_v g_u))$, each directed step along a cycle carries weight $-\frac{1}{4} s_e$. Every frustrated $L$-cycle contributes $2L$ oriented starting-point words (each with weight $(-1)^L 4^{-L}$ in $H_\Phi(s)^L$ vs.\ $(-1)^{L+1} 4^{-L}$ in $H_\Phi(\mathbf{1})^L$), yielding $\tau(H_\Phi(s)^L) - \tau(H_\Phi(\mathbf{1})^L) = 2 \cdot (2L) \cdot (-1)^{L+1} 4^{-L} N_{\mathrm{frust}}(L) = (-1)^{L+1} L \cdot N_{\mathrm{frust}}(L) / 4^{L-1} \neq 0$.
+\end{proof}
+
+\section{Weingarten Genus Expansion for Haar Traceless Involutions}
+
+Let $g_x = U_x D U_x^*$ ($x=1,\dots,n$) be independent $d\times d$ ($d$ even) Haar-random traceless involutions, where $U_x \sim \mathrm{Haar}(U(d))$ and $D = \mathrm{diag}(+1^{d/2}, -1^{d/2})$. Specializing the unitary Weingarten calculus~\cite{CollinsSniady2006,MageePuder2019} to $g_x^2 = I_d$ yields exact pairing dominance:
+
+\begin{proposition}[Weingarten Genus Expansion \& Pairing Dominance for $G_n$]
+\label{prop:weingarten}
+Let $W = g_{i_1}\cdots g_{i_L}$ be any cyclic word with variable multiplicities $m_x = |I_x|$. If any $m_x$ is odd, $\E[\frac{1}{d}\Tr(W)] = 0$. If all $m_x$ are even ($W \in [G_n,G_n]$), then for all even $d \ge \max_x m_x$ (and as a formal Laurent series in $d^{-1}$),
+\[
+  \E\!\left[\frac{1}{d}\Tr(W)\right]
+  = \sum_{\substack{\sigma_x \in S(I_x)\\ \tau_x \in S_{\mathrm{even}}(I_x)}}
+    d^{\#(\gamma\sigma) - 1 + \sum_{x: m_x > 0} \#(\tau_x)} \prod_{x:\, m_x > 0} \Wg_d(\sigma_x \tau_x^{-1})
+  = \sum_{g = g_{\min}(W)}^\infty \frac{C_g(W)}{d^{2g}},
+\]
+where $S_{\mathrm{even}}(I_x)$ denotes permutations whose cycles all have even length, and every term $(\sigma,\tau)$ satisfies $g(\sigma,\tau) \ge g(\tau,\tau) \ge g(\pi,\pi) \ge g_{\min}(W) = \cl_{G_n}(W)$ for an explicit pairing $\pi \in \mathcal{M}(W)$.
+\end{proposition}
+\begin{proof}
+Since $\Tr(D^{|c|}) = d\cdot \mathbf{1}_{2\mid |c|}$, only $\tau_x \in S_{\mathrm{even}}(I_x)$ survive. Using $\Wg_d(\rho_x) = d^{-m_x-|\rho_x|}\sum_{r\ge 0} c_r(\rho_x)d^{-2r}$ (convergent for $d \ge m_x$), the leading $1/d$-exponent of $(\sigma,\tau)$ is $2g(\sigma,\tau) = |\gamma\sigma| + |\sigma^{-1}\tau| + |\tau| - |\gamma| \in 2\Z_{\ge 0}$ (with $|\cdot|$ the transposition Cayley length in $S_L$). The triangle inequality $|\gamma\tau| \le |\gamma\sigma| + |\sigma^{-1}\tau|$ gives $g(\sigma,\tau) \ge g(\tau,\tau)$. Splitting each $2k$-cycle $(a_1,\dots,a_{2k})$ of $\tau_x$ into the pairing $\pi_x|_c = (a_1,a_2)(a_3,a_4)\cdots(a_{2k-1},a_{2k})$ yields $c^{-1}\pi_x|_c = (a_{2k},a_{2k-2},\dots,a_2)$ ($k$ fixed points and one $k$-cycle), so $|\tau^{-1}\pi| = \sum(k-1) = |\tau| - |\pi|$. By the triangle inequality $|\gamma\pi| \le |\gamma\tau| + |\tau^{-1}\pi| = |\gamma\tau| + |\tau| - |\pi|$, hence $2g(\pi,\pi) \le 2g(\tau,\tau)$. Proposition~\ref{prop:culler} identifies $\min_\pi g(\pi,\pi) = \cl_{G_n}(W)$.
+\end{proof}
+
+\section{Main Result: Girth-10 Stallings Parallel-Path Collapse}
+
+For a linear 3-uniform hypergraph $\Phi = (V,\mathcal{E})$, the freeness $K_{\mathrm{all}}(\Phi) \cong F_{3m}$ (Proposition~\ref{prop:k2-vs-k3}(1)) induces a well-defined clause-parity homomorphism $\varphi: K_{\mathrm{all}}(\Phi) \to \F_2^{\mathcal{E}}$ counting each clause's triangle-edge traversals mod~$2$. Define the odd clause support $S(W) := \supp(\varphi(W)) \subseteq \mathcal{E}$. Any word $W \in K_{\mathrm{all}}(\Phi)$ whose expectation differs between sign vectors $s, s' \in \{\pm 1\}^m$ must lie in $[G_n, G_n]$ and satisfy $S(W) \neq \emptyset$ (a \emph{parity-contradiction word}), so $S(W)$ forms a non-empty $\F_2$-dependency of size $|S(W)| \ge \dual(\Phi)$. We write $g_{\min}(\Phi) := \min\{g_{\min}(W) : W \in K_{\mathrm{all}}(\Phi) \cap [G_n, G_n],\, S(W) \neq \emptyset\}$ (and $\cl_{G_n}(\Phi) := g_{\min}(\Phi)$).
+
+\begin{theorem}[Universal Multi-Use Genus Barrier for Tanner Girth $\ge 10$]
+\label{thm:girth10}
+Let $\Phi = (V, \mathcal{E})$ be a linear 3-uniform hypergraph whose Tanner graph $T(\Phi)$ has girth at least $10$ (equivalently, Berge girth $\ge 5$). Then for \emph{every} parity-contradiction word $W \in K_{\mathrm{all}}(\Phi) \cap [G_n, G_n]$ with $S(W) \neq \emptyset$ (of arbitrary length, allowing unlimited clause repetitions and variable permutations),
+\[
+  g_{\min}(W) = \cl_{G_n}(W) \;\ge\; \left\lceil \frac{\dual(\Phi) + 6}{12} \right\rceil.
+\]
+\end{theorem}
+\begin{proof}
+\textbf{Step 1 (Maximal-Segment Euler Bound).}
+Write $W = u W_{\mathrm{red}} u^{-1}$ where $W_{\mathrm{red}}$ is cyclically reduced in $G_n$. Since free and cyclic reductions $g_x^2 = 1$ only cancel identical clause traversals in pairs (preserving $\varphi(W) \pmod 2$) and conjugation preserves $\cl_{G_n}$, we have $W_{\mathrm{red}} \neq 1$ (since $S(W) \neq \emptyset$), $g := g_{\min}(W) = g_{\min}(W_{\mathrm{red}}) \ge 1$, and $W_{\mathrm{red}}$ is read as a closed reduced walk in $\Gamma_\star(\Phi)$ based at $v_0 \cdot u$ with the same odd clause support $S(W)$. Gluing the $W_{\mathrm{red}}$-gon along an optimal pairing $\pi \in \mathcal{M}(W_{\mathrm{red}})$ produces a 1-face closed orientable surface $\Sigma_g$ ($g \ge 1$) with no degree-$1$ vertices. Suppressing all degree-$2$ vertices merges consecutive parallel paired edges into $M$ maximal mirror-segment pairs $(A_s, A_s^{-1})$ with $V_{\ge 3}$ remaining vertices of degree $\ge 3$. Euler's formula $V_{\ge 3} - M + 1 = 2 - 2g$ and handshaking $3V_{\ge 3} \le 2M$ give $M \le 6g - 3$.
+
+\textbf{Step 2 (Girth-10 Stallings Parallel-Path Collapse).}
+In $\Gamma_\star(\Phi)$, each maximal mirror-segment pair $(A_s, A_s^{-1})$ traces two walks $(p_0,\dots,p_k)$ and $(q_0,\dots,q_k)$ reading the same reduced word $A_s = g_{x_1}\cdots g_{x_k}$.
+\begin{itemize}
+  \item If $p_i = q_i$ for any $i$, determinism of $\Gamma_\star(\Phi)$ forces $p_j = q_j$ for all $j$, so every clause traversed on $(p_t)$ is traversed identically on $(q_t)$ ($0$ net mod-$2$ clause flips).
+  \item Otherwise $p_i \neq q_i$ for all $i$. Classify pairs $(p_t, q_t)$ into \textbf{Type~S} (one vertex is $v_0$) and \textbf{Type~T} ($p_t = u_a, q_t = u_b, a \neq b$):
+  \begin{enumerate}
+    \item \emph{From Type~S} $(v_0, u_y)$: reading $x_1 = y$ swaps $(v_0, u_y) \to (u_y, v_0)$ ($0$ clause flips). Reading $x_1 \neq y$ takes spoke $(v_0, u_{x_1})$ and one clause edge $c = \{y, x_1, z\}$ to reach Type~T $(u_{x_1}, u_z)$ with $\{x_1, z\} \subset c$. From $(u_{x_1}, u_z)$, reading $x_2 = z$ uses $c$ a second time (canceling $c$ mod~$2$) and returns to Type~S; reading $x_2 = y$ uses $c$ on both branches ($0$ net flips, remaining in Type~T on $c$, from which the next reduced step $x_3 \neq y$ likewise cannot escape $c$ and must return to Type~S, canceling $c$ mod~$2$). Any $x_2 \notin c$ traversing clause edges $c_p, c_q$ on both branches creates either a $4$-cycle (if $c_p = c_q$) or a $6$-cycle $c - x_1 - c_p - x_2 - c_q - z - c$ in $T(\Phi)$, contradicting girth $\ge 10$ (machine-verified in Lean~4 as \texttt{typeS\_no\_escape\_step}).
+    \item \emph{From Type~T} $(u_{a_0}, u_{b_0})$ where $\{a_0,b_0\}$ share no clause: since $u_{b_0}$ has no $a_0$-edge and $u_{a_0}$ has no $b_0$-edge, step $x_1$ satisfies $x_1 \notin \{a_0, b_0\}$ and uses two distinct clauses $c_1 \neq c'_1$ (yielding $u_{a_1} \neq u_{b_1}$ by linearity). First, $a_1$ and $b_1$ share no clause $c_2$ (otherwise $c_2 \in \{c_1, c'_1\}$ gives a $4$-cycle and $c_2 \notin \{c_1, c'_1\}$ gives the $6$-cycle $c_1 - a_1 - c_2 - b_1 - c'_1 - x_1 - c_1$, machine-verified in Lean~4 as \texttt{typeT\_step1\_no\_shared\_clause}); this rules out any mixed spoke-vs-clause step $x_2 \in \{a_1, b_1\}$. Second, any reduced step $x_2 \neq x_1$ using clauses $c_2, c'_2$ on both branches forces a $4$-, $6$-, or $8$-cycle in $T(\Phi)$, contradicting girth $\ge 10$ (machine-verified in Lean~4 as \texttt{typeT\_two\_step\_impossible}).
+  \end{enumerate}
+  Hence a Type-S $\leftrightarrow$ Type-T-same-clause component can flip at most $2$ clauses (at its entry and exit boundaries), and any free Type-T pair terminates after at most $1$ clause-pair step ($\le 2$ flips). In every case, each mirror-segment pair $(A_s, A_s^{-1})$ flips the $\F_2$-parity of at most $2$ clauses.
+\end{itemize}
+
+\textbf{Step 3 (Conclusion).}
+Summing over all $M \le 6g - 3$ pairs yields $\dual(\Phi) \le |S(W)| \le 2M \le 12g - 6$, hence $g \ge \lceil(\dual(\Phi)+6)/12\rceil$.
+\end{proof}
+
+\begin{remark}[Non-Orientable $O(d)$ Ensemble]
+The same Stallings parallel-path collapse holds for non-orientable gluings (where both mirror pairs $(A_s, A_s^{-1})$ and twisted pairs $(A_s, A_s)$ trace two parallel walks reading $A_s$ in $\Gamma_\star(\Phi)$). Since $\dual(\Phi) \ge 3$ forces $M \ge 2$ (ruling out the $\tilde{g} = 1, M = 1$ $\mathbb{RP}^2$ cycle), any non-orientable surface with Euler genus $\tilde{g} = 2 - \chi \ge 2$ satisfies $M \le 3\tilde{g} - 3$ and hence $\tilde{g} \ge \lceil(\dual(\Phi)+6)/6\rceil$. We leave a full orthogonal/Brauer Weingarten pairing-dominance proof for $O(d)$ to future work; Section~\ref{sec:verification} records empirical $O(d)$ measurements.
+\end{remark}
+
+\begin{corollary}[Linear-Order Topological Blindness in the $1/d^{2g}$ Genus Expansion]
+\label{cor:blindness}
+For every Tanner girth-$\ge 10$ linear 3-uniform hypergraph $\Phi$ with $\dual(\Phi) = \Omega(n)$ (e.g., high-girth cubic expanders or Sipser--Spielman Tanner codes~\cite{SipserSpielman1996}) and all sign vectors $s, s' \in \{\pm 1\}^m$, both $H_\Phi(s)$ and its 4-clause palindromic 3-SAT encoding $H_\Phi^{\mathrm{3SAT}}(s)$ satisfy:
+\begin{enumerate}
+  \item For $k < \dual(\Phi)$, $\E[\frac{1}{d}\Tr(H_\Phi(s)^k)] = \E[\frac{1}{d}\Tr(H_\Phi(s')^k)]$ holds identically for every finite even $d \ge 2$ (no word of length $\le k$ in clauses can support a non-empty $\F_2$-dependency).
+  \item For every $k \ge 1$, the formal $1/d^{2g}$ Laurent coefficients agree identically through linear genus:
+  \[
+    [d^{-2g}]\,\E\!\left[\frac{1}{d}\Tr\bigl(H_\Phi(s)^k\bigr)\right]
+    = [d^{-2g}]\,\E\!\left[\frac{1}{d}\Tr\bigl(H_\Phi(s')^k\bigr)\right]
+    \qquad \forall g < \left\lceil\frac{\dual(\Phi)+6}{12}\right\rceil = \Omega(n).
+  \]
+  In particular, for fixed $n, k$, the finite-$d$ moment discrepancy is $O_{n,k}(d^{-2\lceil(\dual(\Phi)+6)/12\rceil})$ as $d \to \infty$.
+\end{enumerate}
+\end{corollary}
+\begin{proof}
+Expanding $H_\Phi(s)^k$ (or $H_\Phi^{\mathrm{3SAT}}(s)^k$ via~\eqref{eq:3sat-collapse}) into words $W \in K_{\mathrm{all}}(\Phi)$, the coefficient of $W$ depends on $s$ iff $S(W) \neq \emptyset$. Every surviving word in $\E[\frac{1}{d}\Tr(W)]$ also lies in $[G_n, G_n]$ (Proposition~\ref{prop:weingarten}), hence has $|S(W)| \ge \dual(\Phi)$ (giving~(1) when $k < \dual(\Phi)$). By Theorem~\ref{thm:girth10}, every such word satisfies $g_{\min}(W) \ge \lceil(\dual(\Phi)+6)/12\rceil$, so Proposition~\ref{prop:weingarten} implies $[d^{-2g}]\E[\frac{1}{d}\Tr(W)] = 0$ for all $g < \lceil(\dual(\Phi)+6)/12\rceil$, proving~(2).
+\end{proof}
+
+\begin{theorem}[Sharpness: Girth-$8$ Prism Collapse]
+\label{thm:prism}
+For every $k \ge 4$, the cubic Prism graph $P_k = C_k \square K_2$ ($m = 2k$ vertices, $n = 3k$ edges) has Tanner girth $8$ and linear dual distance $\dual(P_k) = 2k = \frac{2}{3}n$, yet admits an explicit parity-contradiction word with $g_{\min}(P_k) = \cl_{G_n}(P_k) = 1$:
+\[
+  W_{\mathrm{red}}(P_k) = a_k R a_k b_k R^{-1} b_k = [a_k R b_k,\; b_k a_k], \qquad R = r_1 r_2 \cdots r_{k-1},
+\]
+where $a_1,\dots,a_k$ and $b_1,\dots,b_k$ are the top and bottom cycle edges and $r_1,\dots,r_k$ are the rungs.
+\end{theorem}
+\begin{proof}
+Since $P_k$ is a connected $3$-regular graph of graph girth $4$ (squares $a_i - r_{i+1} - b_i - r_i$), its bipartite Tanner graph has girth $2 \cdot 4 = 8$, and its unique non-empty $\F_2$-dependency is the sum of all $2k$ vertex-clauses, so $\dual(P_k) = 2k$. Multiplying the top vertex-clauses $u_1,\dots,u_k$ followed by the bottom vertex-clauses $v_k,\dots,v_1$ in $G_n$ gives
+\[
+  (a_k r_1 a_1)(a_1 r_2 a_2)\cdots(a_{k-2} r_{k-1} a_{k-1})(a_{k-1} a_k r_k)
+  (r_k b_k b_{k-1})(b_{k-1} r_{k-1} b_{k-2})\cdots(b_1 r_1 b_k)
+  = a_k R a_k b_k R^{-1} b_k,
+\]
+where all intermediate $a_1,\dots,a_{k-1}$, $r_k$, and $b_{k-1},\dots,b_1$ cancel in adjacent pairs. Direct expansion confirms $[a_k R b_k, b_k a_k] = (a_k R b_k)(b_k a_k)(b_k R^{-1} a_k)(a_k b_k) = a_k R a_k b_k R^{-1} b_k$ in $G_n$, so $\cl_{G_n}(P_k) = 1$.
+\end{proof}
+
+\section{Quadratic Commutator-Filling Area on Expanders}
+
+Let $\Area(W)$ denote the minimum number of commutator 2-cells $[g_i, g_j]$ in a van Kampen diagram filling $W \in [G_n, G_n]$ over $\langle g_i \mid g_i^2 = 1, [g_i, g_j] = 1\rangle$ (the abelianization Dehn function of $G_n$, cf.\ Gromov~\cite{Gromov1993}). By dual-corridor non-self-intersection and minimal-arc induction, $\Area(W) = \min_{M \in \mathcal{M}_{\mathrm{nc}}(W)} \mathrm{cr}(M)$, where $\mathcal{M}_{\mathrm{nc}}(W)$ consists of matchings whose chords for each fixed generator are pairwise non-crossing. By Cohn--Lempel, $\cl_{G_n}(W) \le \Area(W) \le \binom{E}{2}$.
+
+\begin{theorem}[Quadratic Commutator-Filling Area for Single-Use Expander Tseitin Words]
+\label{thm:quadratic-area}
+Let $G = (V, E)$ be a $d$-regular graph on $m = |V|$ vertices and $n = |E| = dm/2$ edges with Cheeger constant $h(G) = \min_{1 \le |S| \le \lfloor m/2\rfloor} |\partial_G(S)|/|S|$. Then \emph{every} single-use Tseitin contradiction word $W$ (traversing each vertex-clause once, over all clause and intra-clause orderings) satisfies
+\[
+  \Area(W) \;\ge\; \frac{h(G)^2}{4}\, m \left\lfloor\frac{m}{2}\right\rfloor - \frac{h(G) + 2d - 2}{2}\, n.
+\]
+In particular, whenever $d = O(1)$ and $h(G) = \omega(n^{-1/2})$, $\Area(W) = \Omega\bigl(h(G)^2 n^2\bigr)$.
+\end{theorem}
+\begin{proof}
+Fix any cyclic clause ordering $(v_1,\dots,v_m)$. For $k = \lfloor m/2\rfloor$, double-counting edges crossing cyclic arcs $A_r(k)$ of length $k$ yields $\sum_{r=1}^m |\partial_G(A_r(k))| = 2\sum_{e\in E}\ell(e) \ge m h k$, where $\ell(e) \le k$ is the cyclic chord length of $e$. For each $e = \{v_i, v_j\}$, its $\ell(e)-1$ strictly interior vertices $I(e)$ satisfy $|\partial_G(I(e))| \ge h(\ell(e)-1)$; at most $2(d-1)$ of these edges end at $\{v_i, v_j\}$, and every remaining edge strictly crosses $e$ regardless of intra-clause variable ordering. Summing $\deg_{\mathrm{cr}}(e) \ge h(\ell(e)-1) - 2(d-1)$ over $e \in E$ and dividing by $2$ gives the bound.
+\end{proof}
+
+\begin{remark}[Girth vs.\ Expansion Separation]
+On a graph-girth-$6$ (Tanner-girth-$12$) 2D hexagonal torus ($h = O(1/\sqrt{n})$), Theorem~\ref{thm:girth10} still forces $\cl_{G_n}(W) = \Theta(n)$, whereas replacing the linear Cheeger bound in the proof of Theorem~\ref{thm:quadratic-area} by the 2D isoperimetric bound $|\partial_G(S)| = \Omega(\sqrt{|S|})$ yields $\Area(W) = \Theta(n^{3/2})$ (matching Resolution width $w = O(\sqrt{n})$ and confirmed empirically in Section~\ref{sec:verification}). On constant-expansion cubic graphs, $\Area(W) = \Theta(n^2)$ saturates the quadratic Dehn function of $\Z_2^n$.
+\end{remark}
+
+\section{Numerical and Formal Verification}
+\label{sec:verification}
+
+All exact Weingarten rational functions, Stallings collapse bounds, finite-$d$ Monte Carlo checks, and expander scaling tables (summarized in Table~\ref{tab:benchmarks}) are reproduced by four self-contained scripts in \texttt{maths/experiments/}:
+\begin{itemize}
+  \item \textbf{Exact Weingarten tightness (\texttt{genus\_exact\_weingarten.py}):} Full $K_4$ SAT$-$UNSAT moment difference at $k=4$ is $\frac{3}{8}d^{-2} + O(d^{-4})$ (palindromic 3-XOR) and $\frac{3}{16}d^{-2} + O(d^{-4})$ (4-clause palindromic 3-SAT). An explicit 12-letter (6-variable) reduced Petersen witness $W_{\mathrm{Pet}} = g_1 g_2 g_3 g_4 g_5 g_1 g_3 g_6 g_2 g_5 g_6 g_4$ ($g_{\min} = 2$) yields $\E[\frac{1}{d}\Tr(W_{\mathrm{Pet}})] = \frac{2d^4 - 5d^2 - 1}{(d^2-1)^5} = 2d^{-6} + O(d^{-8})$, exhibiting an extra genus-$2$ cancellation strictly below the $O(d^{-4})$ bound of Proposition~\ref{prop:weingarten}.
+  \item \textbf{Finite-$d$ Monte Carlo (\texttt{genus\_finite\_d\_mc.py}):} $U(d)$ simulations at $d \in \{2,4,6,8\}$ ($12{,}000$ samples at $d \le 4$, $4{,}000$ at $d \ge 6$) are consistent with the exact Weingarten rational functions (all $z$-scores within $\pm 2.5\sigma$, with high SNR at $d=2,4$ for $K_4$ and $K_{3,3}$, while higher-genus $O(d^{-6})$ signals are already below MC noise by $d=6$); $O(d)$ measurements illustrate non-orientable $1/d$ scaling on $(g_0g_1g_2)^2$.
+  \item \textbf{Stallings collapse \& expanders (\texttt{genus\_ribbon\_and\_expanders.py}, \texttt{dehn\_commutator\_area.py}):} Exact BFS on $\Gamma_\star \times \Gamma_\star \setminus \Delta$ confirms the sharp drop in \texttt{max\_flips} at Tanner girth $10$ (Table~\ref{tab:benchmarks}): $K_4$ ($4$), Fano ($6$), $K_{3,3}$ ($6$), Prism $P_6$ ($12$) $\longrightarrow$ Petersen, Heawood, McGee, Tutte--Coxeter (all $2$). On random cubic girth-$\ge 5$ expanders ($m \in [16, 128]$), canonical clause orderings exhibit $\cl/m \approx 0.72$ and $\Area/n^2 \approx 0.15\text{--}0.23$ (local search reduces these to $\cl/m \approx 0.31\text{--}0.34$ and $\Area/n^2 \approx 0.030\text{--}0.042$ on $m \in [16, 32]$), while 2D hexagonal tori ($m \in [16, 96]$) confirm $\cl/m \approx 0.55\text{--}0.63$ vs.\ $\Area/n^{1.5} \approx 0.26\text{--}0.36$.
+  \item \textbf{Lean~4.36.0 verification (\texttt{MathFormalization/StallingsCollapse.lean}):} \texttt{lake clean \&\& lake build} and \texttt{AxiomAudit.lean} verify \texttt{typeT\_two\_step\_impossible}, \texttt{typeT\_step1\_no\_shared\_clause}, and \texttt{typeS\_no\_escape\_step} with zero \texttt{sorry}s and only standard Lean~4 kernel axioms.
+\end{itemize}
+
+\begin{table}[h]
+\centering
+\caption{Stallings Parallel-Path Collapse and Achieved Genus across Canonical Cubic/3-XOR Graphs.}
+\label{tab:benchmarks}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Instance & Clauses $m$ & Tanner Girth & $\dual$ & Max Flips/Seg & Universal LB & Achieved $g_{\min}$ \\
+\midrule
+$K_4$ & 4 & 6 & 4 & 4 & 1 & 1 \\
+Fano $PG(2,2)$ & 7 & 6 & 4 & 6 & 1 & 1 \\
+Mermin--Peres $K_{3,3}$ & 6 & 8 & 6 & 6 & 1 & 1 \\
+Prism $P_6$ & 12 & 8 & 12 & 12 & 1 & 1 \\
+\midrule
+Petersen & 10 & 10 & 10 & \textbf{2} & 2 & 2 \\
+Heawood & 14 & 12 & 14 & \textbf{2} & 2 & 3 \\
+McGee & 24 & 14 & 24 & \textbf{2} & 3 & 10 \\
+Tutte--Coxeter & 30 & 16 & 30 & \textbf{2} & 3 & 12 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{thebibliography}{99}
+\bibitem{Arkhipov2012} A.~Arkhipov, \emph{Extending and characterizing quantum magic games}, arXiv:1209.3819, 2012.
+\bibitem{BenSassonWigderson2001} E.~Ben-Sasson and A.~Wigderson, \emph{Short proofs are narrow---resolution made simple}, J.~ACM \textbf{48}(2):149--169, 2001.
+\bibitem{Calegari2009} D.~Calegari, \emph{scl}, MSJ Memoirs \textbf{20}, Mathematical Society of Japan, 2009.
+\bibitem{Chen2018} L.~Chen, \emph{Spectral gap of scl in free products}, Algebr.\ Geom.\ Topol.\ \textbf{18}(6):3519--3548, 2018.
+\bibitem{CohnLempel1972} M.~Cohn and A.~Lempel, \emph{Cycle decomposition by disjoint transpositions}, J.~Combin.\ Theory Ser.~A \textbf{13}:83--89, 1972.
+\bibitem{Collins2005} B.~Collins, \emph{Product of random projections, Jacobi ensembles and universality problems arising from free probability}, Probab.\ Theory Related Fields \textbf{133}:315--344, 2005.
+\bibitem{CollinsMale2014} B.~Collins and C.~Male, \emph{The strong asymptotic freeness of Haar and deterministic matrices}, Ann.\ Sci.\ \'Ec.\ Norm.\ Sup\'er.\ \textbf{47}(1):147--163, 2014.
+\bibitem{CollinsSniady2006} B.~Collins and P.~\'Sniady, \emph{Integration with respect to the Haar measure on unitary, orthogonal and symplectic group}, Comm.\ Math.\ Phys.\ \textbf{264}:773--795, 2006.
+\bibitem{Culler1981} M.~Culler, \emph{Using surfaces to solve equations in free groups}, Topology \textbf{20}(2):133--145, 1981.
+\bibitem{Grigoriev2001} D.~Grigoriev, \emph{Linear lower bound on degrees of Positivstellensatz calculus proofs for the parity}, Theor.\ Comput.\ Sci.\ \textbf{259}:613--622, 2001.
+\bibitem{Gromov1993} M.~Gromov, \emph{Asymptotic invariants of infinite groups}, in Geometric Group Theory, Vol.~2, LMS Lecture Note Ser.\ \textbf{182}, Cambridge Univ.\ Press, 1993.
+\bibitem{HaagerupThorbjornsen2005} U.~Haagerup and S.~Thorbj{\o}rnsen, \emph{A new application of random matrices: $\mathrm{Ext}(C^*_{\mathrm{red}}(F_2))$ is not a group}, Ann.\ of Math.\ \textbf{162}(2):711--775, 2005.
+\bibitem{MageePuder2019} M.~Magee and D.~Puder, \emph{Matrix group integrals, surfaces, and mapping class groups I: $U(n)$}, Invent.\ Math.\ \textbf{218}:341--411, 2019.
+\bibitem{Matsumoto2013} S.~Matsumoto, \emph{Weingarten calculus for matrix ensembles associated with compact symmetric spaces}, Random Matrices: Theory Appl.\ \textbf{2}(2):1350001, 2013.
+\bibitem{Schoenebeck2008} G.~Schoenebeck, \emph{Linear level Lasserre lower bounds for certain $k$-CSPs}, FOCS 2008, pp.~593--602.
+\bibitem{SipserSpielman1996} M.~Sipser and D.~A.~Spielman, \emph{Expander codes}, IEEE Trans.\ Inform.\ Theory \textbf{42}(6):1710--1722, 1996.
+\bibitem{Slofstra2019} W.~Slofstra, \emph{The set of quantum correlations is not closed}, Forum Math.\ Pi \textbf{7}:e1, 2019.
+\end{thebibliography}
+
+\end{document}
