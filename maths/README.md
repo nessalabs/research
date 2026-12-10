@@ -6,14 +6,14 @@ This directory contains two companion research manuscripts, their pure-Lean 4.36
 
 ## Papers
 
-### Paper 1 — *The Topological Genus Barrier for Higher-Order Free Probability on 3-XOR-SAT and 3-SAT*
+### Paper 1 — *The Topological Genus Barrier for Higher-Order Free Probability on 3-XOR-SAT and Its 4-Clause 3-SAT Encoding*
 - **LaTeX Source (arXiv-ready):** [`papers/01-genus-barrier/genus-barrier.tex`](papers/01-genus-barrier/genus-barrier.tex)
 - **Readable Markdown:** [`papers/01-genus-barrier/genus-barrier.md`](papers/01-genus-barrier/genus-barrier.md)
-- **Summary:** Combines classical surface-genus commutator-length identities (Culler 1981; Cohn–Lempel 1972) and unitary Weingarten expansions (Collins–Śniady 2006; Magee–Puder 2019) with a new **Girth-10 Stallings Parallel-Path Collapse Theorem** to prove:
+- **Summary:** Combines surface-genus commutator-length identities (Culler 1981; Cohn–Lempel 1972) and unitary Weingarten expansions (Collins–Śniady 2006; Magee–Puder 2019) with a new **Girth-10 Stallings Parallel-Path Collapse Theorem** to prove:
   1. **Universal Multi-Use Genus Barrier:** For every linear 3-uniform hypergraph $\Phi$ with bipartite Tanner girth $\ge 10$, every parity-contradiction word $W \in K_{\mathrm{all}}(\Phi) \cap [\mathbb{Z}_2^{*n}, \mathbb{Z}_2^{*n}]$ ($S(W) \neq \emptyset$) satisfies $g_{\min}(W) = \operatorname{cl}_{\mathbb{Z}_2^{*n}}(W) \ge \lceil (d_{\mathrm{dual}}(\Phi) + 6) / 12 \rceil$.
   2. **Sharp Girth-8 vs. Girth-10 Phase Transition:** The cubic Prism family $P_k = C_k \square K_2$ ($k \ge 4$) has Tanner girth $8$ and $d_{\mathrm{dual}}(P_k) = 2k = \frac{2}{3}n$, yet admits an explicit genus-$1$ commutator witness.
-  3. **Linear-Order Topological Blindness:** Formal $1/d^{2g}$ Laurent coefficients of every moment of $H_\Phi(s)$ (both 3-XOR-SAT and its 4-clause palindromic 3-SAT encoding) agree identically between SAT and UNSAT through genus $g < \lceil (d_{\mathrm{dual}}(\Phi)+6)/12 \rceil = \Omega(n)$.
-  4. **Quadratic Commutator-Filling Area:** On $d$-regular Tseitin expanders ($d = O(1)$, $h(G) = \omega(n^{-1/2})$), every single-use contradiction word requires van Kampen area $\operatorname{Area}_{\mathrm{comm}}(W) = \Omega(h(G)^2 n^2)$, separating expansion-driven area from girth-driven genus (2D hexagonal torus: $\operatorname{cl} = \Theta(n)$ vs. $\operatorname{Area} = \Theta(n^{3/2})$).
+  3. **Linear-Order Topological Blindness:** Formal $1/d^{2g}$ Laurent coefficients of every moment of $H_\Phi(s)$ (both 3-XOR-SAT and its 4-clause palindromic 3-SAT encoding) agree identically between SAT and UNSAT through genus $g < \lceil (d_{\mathrm{dual}}(\Phi)+6)/12 \rceil = \Omega(n)$ (fixed-$n,k$, $d \to \infty$).
+  4. **Quadratic Commutator-Filling Area:** On $d$-regular Tseitin expanders ($d = O(1)$, $h(G) = \omega(n^{-1/2})$), every single-use contradiction word requires van Kampen area $\operatorname{Area}_{\mathrm{comm}}(W) = \Omega(h(G)^2 n^2)$, separating expansion-driven area from girth-driven genus (2D hexagonal torus: $\operatorname{cl} = \Theta(n)$ vs. minimum $\operatorname{Area} = O(n \log n)$ via convex drawings).
 
 ### Paper 2 — *Multi-Cut Hankel-Rank Lower Bounds in the Free Projection Algebra via Ramanujan Hypergraphs and Partition Rank*
 - **LaTeX Source (arXiv-ready):** [`papers/02-multicut-hankel-rank/multicut-hankel-rank.tex`](papers/02-multicut-hankel-rank/multicut-hankel-rank.tex)
