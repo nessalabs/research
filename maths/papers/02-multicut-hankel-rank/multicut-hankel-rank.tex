@@ -22,8 +22,8 @@
 \newcommand{\supp}{\operatorname{supp}}
 \newcommand{\inv}{\operatorname{inv}}
 
-\title{Multi-Cut Hankel-Rank Lower Bounds in the Free Projection Algebra\\
-via Ramanujan Hypergraphs and Partition Rank}
+\title{Multi-Cut Hankel-Rank Lower Bounds in $\C[\Z_2^{*n}]$\\
+via Partition Rank and Expander Hypergraphs}
 \author{Saurav Panthee}
 \date{December 2026}
 
@@ -31,37 +31,33 @@ via Ramanujan Hypergraphs and Partition Rank}
 \maketitle
 
 \begin{abstract}
-We study algebraic branching program (ABP) complexity of Boolean functions inside the non-commutative \emph{free projection algebra} $\mathcal{I}_n(\C) := \C\langle P_1,\dots,P_n\rangle / \langle P_i^2 - P_i\rangle \cong \C[\Z_2^{*n}]$ ($g_i := 1 - 2P_i$, $g_i^2 = 1$). Minimizing the stutter-free free-monoid Hankel rank $R(\tilde{f}) := \rank(H_{\mathrm{nc}}(\tilde{f}))$ over the commutator coset $\tilde{f}_0 + \mathfrak{c}_n$ ($\mathfrak{c}_n = \ker(\pi_{\mathrm{ab}}: \C[\Z_2^{*n}] \twoheadrightarrow \C[\Z_2^n])$) captures commutative Boolean ABP width up to an $O(n)$ factor, whereas fixing $\tilde{f} = \tilde{f}_0$ recovers Nisan's non-commutative ABP rank~\cite{Nisan1991}.
+We study the stutter-free free-monoid Hankel rank $R(\tilde{f}) := \rank(H_{\mathrm{nc}}(\tilde{f}))$ of Boolean lifts $\tilde{f} \in \tilde{f}_0 + \mathfrak{c}_n$ inside the free projection algebra $\C[\Z_2^{*n}]$ ($g_i^2 = 1$), where $\mathfrak{c}_n = \ker(\pi_{\mathrm{ab}}: \C[\Z_2^{*n}] \twoheadrightarrow \C[\Z_2^n])$ is the commutator ideal. While minimizing $R(\tilde{f})$ over all lifts in $\tilde{f}_0 + \mathfrak{c}_n$ captures commutative Boolean algebraic branching program (ABP) width up to an $O(n)$ factor, we analyze restricted lifts whose support is covered by at most $M$ balanced cuts with bounded alternation depth $b$---a model closely related to sums of ordered branching programs.
 
-We chart the multi-cut transition between these extremes:
+Our results are threefold:
 \begin{enumerate}
-  \item \textbf{Tight Alternation-Depth Rank Stability:} Across any single cut $(A,B)$ where every word in $\supp(\tilde{f})$ switches from $B$ to $A$ at most $b$ times, $\rank(\Comm_{A,B}(f)) \le \sum_{j=0}^b R^{2j+1}$, giving $R \ge (\frac{3}{4}\rank(\Comm_{A,B}(f)))^{1/(2b+1)}$ (an algebraicization of Alon--Maass~\cite{AlonMaass1988} into $\C[\Z_2^{*n}]$), and we show the exponent $\frac{1}{2b+1}$ is asymptotically sharp via $(2b+1)$-Chained Equality. Across the stutter-free inversion filtration $\mathcal{F}_k^{\inv}(\mathfrak{c}_n)$, this forces super-polynomial rank up to $k = o(n^2/\log^2 n)$.
-  \item \textbf{Sharp Expander Counterexample ($f_{\mathrm{3M}}$):} Simultaneous $2^{\Omega(n)}$ communication rank across \emph{every} balanced cut does \emph{not} imply super-polynomial Hankel rank: on any 3-regular expander decomposed into three perfect matchings $M_1 \cup M_2 \cup M_3$, the function $f_{\mathrm{3M}} = \mathrm{PAL}_{M_1} \vee \mathrm{PAL}_{M_2} \vee \mathrm{PAL}_{M_3}$ has $\rank(\Comm_{A,B}(f_{\mathrm{3M}})) \ge 2^{\Omega(n)}$ across every balanced cut, yet admits a multilinear lift of exact Hankel rank $R(\tilde{f}_{\mathrm{3M}}) \le 11n - 5 = O(n)$ covered by $M = 7$ cuts.
-  \item \textbf{Multi-Cut Lower Bounds up to $M = \Theta(\sqrt{\log n})$ Cuts:} Combining an $M$-cut Hadamard-automaton decomposition, a minimal split-atom lemma ($2 \le d \le M$), a unimodular $\mathrm{SL}_2(\Z)$ local diagonalization over $\C$ invoking Naslund's partition-rank theorem~\cite{Naslund2020}, and an explicit $k$-walk non-bipartite Ramanujan expander hypergraph $H_k(G)$, we construct for each $M \ge 2$ an explicit degree-$M$ parity function $f_{H_M(G)}$ and an explicit anti-monotone $M$-CNF formula $\Phi_{H_M(G)}$ (including explicit 3-SAT at $M = 3$) whose finite-support lifts in $\C[\Z_2^{*n}]$ covered by $M$ balanced cuts with alternation $\le b$ satisfy
+  \item \textbf{Single-Cut Alternation-Depth Bound:} Across any cut $(A,B)$ with at most $b$ switches from $B$ to $A$, $\rank(\Comm_{A,B}(f)) \le \sum_{j=0}^b R^{2j+1}$ (an algebraicization of Alon--Maass~\cite{AlonMaass1988} in $\C[\Z_2^{*n}]$), matching $(2b+1)$-Chained Equality up to the factor $2b+1$.
+  \item \textbf{Multi-Cut Collapse Example ($f_{\mathrm{3M}}$):} As a simple illustration that high communication rank across every balanced cut does not by itself force large Hankel rank, a $3$-matching OR on a $3$-regular expander has $\rank(\Comm_{A,B}) \ge 2^{\Omega(n)}$ across every balanced cut yet admits a lift of rank $R \le 11n - 5$ covered by $M = 7$ cuts at $b = 0$.
+  \item \textbf{Multi-Cut Lower Bounds up to $M = \Theta(\sqrt{\log n})$:} Combining an $M$-cut DFA Hadamard decomposition, a minimal split-atom lemma ($2 \le d \le M$), a unimodular $\mathrm{SL}_2(\Z)$ diagonalization over $\C$ invoking Naslund's partition-rank lemma~\cite{Naslund2020}, and an explicit $k$-walk non-bipartite Ramanujan hypergraph $H_k(G)$, we construct for each $M \ge 2$ a degree-$M$ parity function $f_{H_M(G)}$ and an anti-monotone $M$-CNF $\Phi_{H_M(G)}$ whose finite-support lifts covered by $M$ cuts with alternation $\le b$ satisfy
   \[
     R(\tilde{f}) \;\ge\; \frac{1}{(2b+2)(2b+3)^{M-1}}\!\left(\frac{3}{4M}\, 2^m\right)^{\!\frac{1}{2b+1}},
     \qquad m \;\ge\; \frac{\alpha^{3M-2}}{2^{3M^2 + O(M\log M)}}\, n,
   \]
-  yielding $2^{\Omega(n/(2b+1))}$ lower bounds for every constant $M \ge 2$ and $2^{n^{\Omega(1)}}$ lower bounds up to $M = c\sqrt{\log_2 n}$ ($c < 1/\sqrt{3}$) cuts for $b = O(n^{1-3c^2-\varepsilon})$. Because $f_{H_M(G)}$ and $\Phi_{H_M(G)}$ are products of polynomially many constant-size factors (hence easy for unrestricted commutative ABPs), this result separates the restricted $M$-cut, $b$-alternation lift model from general $\mathsf{DET}/\mathrm{poly}$.
+  giving $2^{\Omega_{\alpha,M}(n/(2b+1))}$ lower bounds for constant $M$ and $2^{n^{\Omega(1)}}$ up to $M = c\sqrt{\log_2 n}$ ($c < 1/\sqrt{3}$). Since $f_{H_M(G)}$ and $\Phi_{H_M(G)}$ are products of polynomially many constant-size factors (hence computable by small unrestricted commutative ABPs), this result separates the restricted $M$-cut, $b$-alternation lift model from general commutative ABPs.
 \end{enumerate}
-Elementary combinatorial and algebraic helper lemmas (minimal split-atom selection and sharpness, $\mathrm{SL}_2(\Z)$ Kronecker diagonalization, odd-power geometric bounds, and stutter-free inversion vs.\ cut-alternation) are machine-verified in Lean~4.36.0 with zero \texttt{sorry}s and zero custom axioms; the main theorems are proved analytically below.
 \end{abstract}
 
 \section{Introduction}
-Proving super-polynomial lower bounds for general commutative Boolean algebraic branching programs ($\mathsf{DET}/\mathrm{poly}$) remains a central open problem in complexity theory, whereas Nisan~\cite{Nisan1991} completely characterized \emph{non-commutative} ABP width via Hankel matrix rank. For Boolean functions $f: \{0,1\}^n \to \C$, the gap between commutative and non-commutative computation is naturally isolated inside the \emph{free projection algebra}
-\[
-  \mathcal{I}_n(\C) := \C\langle P_1,\dots,P_n\rangle / \langle P_i^2 - P_i\rangle_{i=1}^n \;\cong\; \C[\Z_2^{*n}],
-\]
-where $g_i := 1 - 2P_i$ satisfies $g_i^2 = 1$. Abelianization $\pi_{\mathrm{ab}}: \C[\Z_2^{*n}] \twoheadrightarrow \C[\Z_2^n] \cong C(\{0,1\}^n, \C)$ has kernel the commutator ideal $\mathfrak{c}_n = \langle [g_i, g_j]\rangle$. Unlike commutative idempotent rings (which split canonically into $2^n$ disconnected copies via orthogonal idempotents $\prod_i x_i^{a_i}(1-x_i)^{1-a_i}$), $\C[\Z_2^{*n}]$ preserves native idempotence $g_i^2 = 1$ while isolating commutativity entirely inside $\mathfrak{c}_n$.
+In algebraic complexity, Nisan~\cite{Nisan1991} characterized non-commutative algebraic branching program (ABP) width via Hankel matrix rank. For Boolean functions $f: \{0,1\}^n \to \C$, lifting variables to non-commuting involutions $g_i = 1 - 2P_i$ ($g_i^2 = 1$) in the free product group algebra $\C[\Z_2^{*n}]$ isolates commutativity inside the commutator ideal $\mathfrak{c}_n = \ker(\pi_{\mathrm{ab}}: \C[\Z_2^{*n}] \twoheadrightarrow \C[\Z_2^n])$. In this note, we study lower bounds on the stutter-free free-monoid Hankel rank $R(\tilde{f}) := \rank(H_{\mathrm{nc}}(\tilde{f}))$ for lifts $\tilde{f} \in \tilde{f}_0 + \mathfrak{c}_n$ whose support is covered by $M$ balanced cuts with alternation depth at most $b$.
 
 \paragraph{Relation to prior work.}
 \begin{itemize}
-  \item \emph{Single-cut alternation, sums of ROABPs, and read-$k$ models:} For oblivious Boolean branching programs of width $W$ making $r$ alternations across a partition $P$, Alon--Maass~\cite{AlonMaass1988} and Beame--Saks--Sun--Vee~\cite{Beame2003} established $(r-1)\log W + 1 \ge C_P(f)$ (where $C_P(f)$ is the communication complexity across $P$). In algebraic complexity, Anderson--Forbes--Saptharishi--Shpilka--Volk~\cite{AFSSV2016} proved exponential lower bounds for read-$k$ oblivious ABPs; Arvind--Raja~\cite{ArvindRaja2016} proved lower bounds for sums of read-once oblivious ABPs (ROABPs) in different variable orders; Forbes--Kumar--Saptharishi~\cite{FKS2016} established functional lower bounds for low-depth circuits and sums of ROABPs on Boolean inputs; and Lagarde--Limaye--Srinivasan~\cite{LLS2017} studied Hankel rank for UPT/FewPT formulas. Our Theorem~\ref{thm:single-cut} is an algebraic analog of Alon--Maass inside the quotient algebra $\C[\Z_2^{*n}]$ (permitting non-oblivious, non-multilinear re-reads with $g_i^2 = 1$ cancellations) with exact sharpness via Chained Equality, and Theorem~\ref{thm:multicut-lb} extends functional lower bounds to lifts covered by $M = \Theta(\sqrt{\log n})$ arbitrary balanced cuts with $b$-alternation.
-  \item \emph{Multiparty bounds and partition rank:} Babai--Nisan--Szegedy~\cite{BNS1992} proved $k$-party NOF communication lower bounds for bounded-length oblivious Boolean branching programs up to $k < \frac{1}{2}\log_2 n$ via discrepancy, which is asymptotically larger in $k$ than our $M = \Theta(\sqrt{\log n})$ cuts. Crucially, however, BNS discrepancy does \emph{not} bound algebraic Hankel rank over $\C$ in the non-commutative quotient $\C[\Z_2^{*n}]$ where arbitrary complex cancellations occur. Our Theorem~\ref{thm:multicut-lb} applies Naslund's partition rank~\cite{Naslund2020} directly over $\C$ (bypassing finite-field analytic rank~\cite{Lovett2019}, which does not directly apply over $\C$) via an elementary unimodular $\mathrm{SL}_2(\Z)$ diagonalization and explicit $k$-walk non-bipartite Ramanujan hypergraphs $H_k(G)$, contrasting with Brand--Kaski--Wang~\cite{BKW2026} (who apply symmetric $\lambda$-partition rank to multiplicative complexity of constant-degree tensors).
+  \item \emph{Sums of ROABPs and ordered branching programs:} Our $M$-cut model is closely related to \emph{sums of read-once oblivious ABPs (ROABPs)} in different variable orders, where strong lower bounds are already known. Arvind--Raja~\cite{ArvindRaja2016} studied sums of ROABPs and interval ABPs; Forbes--Kumar--Saptharishi~\cite{FKS2016} proved functional lower bounds on Boolean inputs; Ghosal--Rao~\cite{GhosalRao2021} proved exponential separations for sums of $s = \exp(\Omega(n^\gamma))$ ROABPs; Chatterjee--Kush--Saraf--Shpilka~\cite{CKSS2024} proved lower bounds for sums of ordered set-multilinear ABPs (extended to Ideal Proof System refutations in Chatterjee--Ghosal--Mukhopadhyay--Sinhababu~\cite{CGMS2025}). Those works handle exponentially many summands $s$ when each summand is read-once (oblivious, $b=0$). Our Theorem~\ref{thm:multicut-lb} handles far fewer cuts ($M \le O(\sqrt{\log n})$) and has large asymptotic constants, but allows each slice to be non-oblivious and multi-read with up to $b$ alternations and $g_i^2 = 1$ cancellations inside $\C[\Z_2^{*n}]$, via a different proof technique (split-atom selection + $\mathrm{SL}_2(\Z)$ diagonalization + Naslund's partition rank over $\C$).
+  \item \emph{Single-cut alternation and read-$k$ models:} For oblivious Boolean branching programs of width $W$ making $r$ alternations across a partition $P$, Alon--Maass~\cite{AlonMaass1988} and Beame--Saks--Sun--Vee~\cite{Beame2003} established $(r-1)\log W + 1 \ge C_P(f)$. In algebraic complexity, Anderson--Forbes--Saptharishi--Shpilka--Volk~\cite{AFSSV2016} proved exponential lower bounds for read-$k$ oblivious ABPs, and Lagarde--Limaye--Srinivasan~\cite{LLS2017} studied Hankel rank for UPT/FewPT formulas. Our Theorem~\ref{thm:single-cut} adapts Alon--Maass to $\C[\Z_2^{*n}]$.
+  \item \emph{Multiparty communication and partition rank:} Babai--Nisan--Szegedy~\cite{BNS1992} proved $k$-party NOF lower bounds for bounded-length oblivious Boolean branching programs up to $k < \frac{1}{2}\log_2 n$ via discrepancy, which does not directly bound complex Hankel rank in $\C[\Z_2^{*n}]$. Theorem~\ref{thm:multicut-lb} uses Naslund's partition rank~\cite{Naslund2020} directly over $\C$ (avoiding finite-field analytic rank~\cite{Lovett2019}, which does not directly apply over $\C$) and contrasts with Brand--Kaski--Wang~\cite{BKW2026}, who apply symmetric $\lambda$-partition rank to multiplicative complexity of constant-degree tensors.
 \end{itemize}
 
-\paragraph{Scope of Lean~4 formalization.}
-Our companion Lean~4.36.0 project (\texttt{maths/lean/}) machine-verifies elementary combinatorial and algebraic helper lemmas: \texttt{MinimalSplitAtom.lean} (Lemma~\ref{lem:split-atom} and tightness), \texttt{SL2Diagonalization.lean} (the $\mathrm{SL}_2(\Z)$ diagonalization and nonvanishing part of Lemma~\ref{lem:sl2-diag} over arbitrary commutative rings and $\Z$), \texttt{EulerAndAlternation.lean} (exact odd-power geometric bounds), and \texttt{StutterFreeInversion.lean} (the inversion-vs-alternation inequality $b_t(b_t+1) \le 2\inv(w)$) with zero \texttt{sorry}s and only standard Lean~4 axioms. Naslund's partition-rank theorem~\cite{Naslund2020}, the Ramanujan expander path-counting bound, the DFA Hadamard construction, and the main theorems are proved analytically below and verified numerically via Python scripts.
+\paragraph{Companion code and Lean~4 helper lemmas.}
+Elementary combinatorial and algebraic helper lemmas (\texttt{MinimalSplitAtom.lean}, the diagonalization and nonvanishing part of Lemma~\ref{lem:sl2-diag} in \texttt{SL2Diagonalization.lean}, odd-power geometric bounds in \texttt{EulerAndAlternation.lean}, and $b_t(b_t+1) \le 2\inv(w)$ in \texttt{StutterFreeInversion.lean}) are formalized in Lean~4.36.0 (\texttt{maths/lean/}) with zero \texttt{sorry}s and only standard axioms. Naslund's partition-rank lemma~\cite{Naslund2020}, the expander path-counting bound, the DFA Hadamard construction, and the main theorems are proved analytically below and checked on small instances in \texttt{maths/experiments/}.
 
 \section{Single-Cut Alternation-Depth Stability and Tightness}
 
@@ -86,10 +82,10 @@ For every $f: \{0,1\}^n \to \C$, every cut $(A,B)$ of $[n]$, and every lift $\ti
   \qquad\text{hence}\qquad
   R \;\ge\; \left(\frac{3}{4}\,\rank\bigl(\Comm_{A,B}(f)\bigr)\right)^{\!\frac{1}{2b+1}} \quad (\forall R \ge 0).
 \]
-Moreover, if $\tilde{f} - \tilde{f}_0 \in \mathcal{F}_k^{\inv}(\mathfrak{c}_n) := \mathrm{span}_\C\{w - w_0(S(w)) : w \in W_{\mathrm{sf}},\ \inv(w) \le k\}$, then $b_t(\tilde{f})(b_t(\tilde{f})+1) \le 2k$ (verified in Lean~4: \texttt{StutterFreeInversion.lean}), so $\rank(\Comm_t(f)) = 2^{\Omega(n)}$ implies $R = n^{\omega(1)}$ for all $k = o(n^2/\log^2 n)$.
+Moreover, if $\tilde{f} - \tilde{f}_0 \in \mathcal{F}_k^{\inv}(\mathfrak{c}_n) := \mathrm{span}_\C\{w - w_0(S(w)) : w \in W_{\mathrm{sf}},\ \inv(w) \le k\}$, then $b_t(\tilde{f})(b_t(\tilde{f})+1) \le 2k$ (formalized in Lean~4: \texttt{StutterFreeInversion.lean}), so $\rank(\Comm_t(f)) = 2^{\Omega(n)}$ implies $R = n^{\omega(1)}$ for all $k = o(n^2/\log^2 n)$.
 \end{theorem}
 \begin{proof}
-Because $\tilde{f}$ has finite support on $W_{\mathrm{sf}}$, $H_{\mathrm{nc}}(\tilde{f})$ admits a minimal jointly nilpotent $R$-dimensional realization $(\alpha, \{M_i\}_{i=1}^n, \beta)$ with $[w]\tilde{f} = \alpha^T M_w \beta$ (Fliess~\cite{Fliess1974}, Nisan~\cite{Nisan1991}). Every $w \in W_{\mathrm{sf}}$ with $b_{A,B}(w) = j$ has a unique run-length factorization $w = u \cdot r^{(1)}\ell^{(1)}\cdots r^{(j)}\ell^{(j)} \cdot v$ with $u \in A^*, v \in B^*, r^{(a)} \in B^+, \ell^{(a)} \in A^+$ individually stutter-free (disjointness $A \cap B = \emptyset$ prevents boundary stutters). Expanding $\alpha^T M_w \beta$ at the $2j+1$ boundaries $(p_1,q_1,\dots,q_j,p_{j+1}) \in [R]^{2j+1}$ separates the parity condition $S(w) = S_A \sqcup S_B$ into $A$-factors and $B$-factors, giving $M_{A,B}(f) = \sum_{j=0}^b \mathcal{L}^{(j)}(\mathcal{R}^{(j)})^T$ of rank at most $\sum_{j=0}^b R^{2j+1}$. Since $M_{A,B}(f) = 2^{-n} H_{2^{|A|}}\Comm_{A,B}(f)H_{2^{|B|}}$, $\rank(\Comm_{A,B}(f)) \le \sum_{j=0}^b R^{2j+1}$. For $R \ge 2$, $3\sum_{j=0}^b R^{2j+1} \le 4 R^{2b+1}$ (verified in Lean~4: \texttt{alternation\_depth\_sum\_bound}); at $R=1$, joint nilpotency forces $M_i = 0$ so $\rank(\Comm_{A,B}(f)) \le 1$.
+Because $\tilde{f}$ has finite support on $W_{\mathrm{sf}}$, $H_{\mathrm{nc}}(\tilde{f})$ admits a minimal jointly nilpotent $R$-dimensional realization $(\alpha, \{M_i\}_{i=1}^n, \beta)$ with $[w]\tilde{f} = \alpha^T M_w \beta$ (Fliess~\cite{Fliess1974}, Nisan~\cite{Nisan1991}). Every $w \in W_{\mathrm{sf}}$ with $b_{A,B}(w) = j$ has a unique run-length factorization $w = u \cdot r^{(1)}\ell^{(1)}\cdots r^{(j)}\ell^{(j)} \cdot v$ with $u \in A^*, v \in B^*, r^{(a)} \in B^+, \ell^{(a)} \in A^+$ individually stutter-free (disjointness $A \cap B = \emptyset$ prevents boundary stutters). Expanding $\alpha^T M_w \beta$ at the $2j+1$ boundaries $(p_1,q_1,\dots,q_j,p_{j+1}) \in [R]^{2j+1}$ separates the parity condition $S(w) = S_A \sqcup S_B$ into $A$-factors and $B$-factors, giving $M_{A,B}(f) = \sum_{j=0}^b \mathcal{L}^{(j)}(\mathcal{R}^{(j)})^T$ of rank at most $\sum_{j=0}^b R^{2j+1}$. Since $M_{A,B}(f) = 2^{-n} H_{2^{|A|}}\Comm_{A,B}(f)H_{2^{|B|}}$, $\rank(\Comm_{A,B}(f)) \le \sum_{j=0}^b R^{2j+1}$. For $R \ge 2$, $3\sum_{j=0}^b R^{2j+1} \le 4 R^{2b+1}$ (formalized in Lean~4: \texttt{alternation\_depth\_sum\_bound}); at $R=1$, joint nilpotency forces $M_i = 0$ so $\rank(\Comm_{A,B}(f)) \le 1$.
 \end{proof}
 
 \begin{proposition}[Asymptotic Tightness via Chained Equality]
@@ -100,11 +96,11 @@ For every $b \ge 0$ and $s \ge 1$, on $n = 2(2b+1)s$ variables partitioned as $X
 Because the $2b+1$ blocks lie on pairwise disjoint variable sets, $\Comm_{X,Y}(f_{b,s}) = I_{2^s}^{\otimes (2b+1)} = I_{2^{(2b+1)s}}$ has rank $2^{(2b+1)s}$. Lifting block $j$ as $\widetilde{\mathrm{EQ}}_s(x^{(j)}, y^{(j)}) = 2^{-s}\sum_{S \subseteq [s]} w_0(x^{(j)}_S) w_0(y^{(j)}_S)$ for odd $j$ and $2^{-s}\sum_{S \subseteq [s]} w_0(y^{(j)}_S) w_0(x^{(j)}_S)$ for even $j$ yields $b_{X,Y} = b$ (the $b$ transitions from $Y$ to $X$ occur inside the $b$ even-indexed blocks $j = 2, 4, \dots, 2b$). For non-commutative polynomials $P_1, P_2$ on disjoint alphabets with nonzero constant terms, the free-monoid Hankel rank satisfies $R(P_1 P_2) = R(P_1) + R(P_2) - 1$ (their minimal realizations chain serially, sharing the single constant-term state). Direct rank computation gives $R(\widetilde{\mathrm{EQ}}_1) = 3$ and $R(\widetilde{\mathrm{EQ}}_s) = 2^{s-1} + 2^s - 2^{s-2} = \frac{5}{4}2^s$ for $s \ge 2$, yielding $R = (2b+1)(R(\mathrm{EQ}_s) - 1) + 1$.
 \end{proof}
 
-\section{The Sharp 3-Matching Expander Counterexample ($f_{\mathrm{3M}}$)}
+\section{A Multi-Cut Collapse Example ($f_{\mathrm{3M}}$)}
 
-Let $\mathcal{C}_\alpha := \{(A,B) : A \sqcup B = [n],\ \alpha n \le |A| \le (1-\alpha)n\}$. One might conjecture that simultaneous $2^{\Omega(n)}$ communication rank across \emph{every} balanced cut forces super-polynomial Hankel rank. The following explicit counterexample refutes this cleanly:
+Let $\mathcal{C}_\alpha := \{(A,B) : A \sqcup B = [n],\ \alpha n \le |A| \le (1-\alpha)n\}$. As a simple illustration of why simultaneous $2^{\Omega(n)}$ communication rank across every balanced cut does not by itself force large Hankel rank (since a sum of a few functions, each easy in its own variable order, remains easy), we record the following $3$-matching example:
 
-\begin{theorem}[3-Matching Expander Collapse]
+\begin{proposition}[3-Matching Expander Collapse]
 \label{thm:f3m}
 Let $G = M_1 \cup M_2 \cup M_3$ be any connected 3-regular graph on even $n \ge 6$ decomposed into three edge-disjoint perfect matchings with edge expansion $h(G) := \min_{|A|\le n/2} e_G(A,\bar{A})/|A|$. Define
 \[
@@ -115,7 +111,7 @@ Let $G = M_1 \cup M_2 \cup M_3$ be any connected 3-regular graph on even $n \ge 
   \item For every balanced cut $(A,B) \in \mathcal{C}_\alpha$, $\rank(\Comm_{A,B}(f_{\mathrm{3M}})) \ge 2^{\lceil \alpha h(G) n / 3\rceil - 4}$.
   \item Yet $f_{\mathrm{3M}}$ admits an explicit multilinear lift $\tilde{f}_{\mathrm{3M}} \in \tilde{f}_0 + \mathfrak{c}_n$ with exact Hankel rank $R(\tilde{f}_{\mathrm{3M}}) \le 11n - 5 = O(n)$, covered by $M = 7$ cuts at $b = 0$.
 \end{enumerate}
-\end{theorem}
+\end{proposition}
 \begin{proof}
 (1)~Let $M_1$ maximize $m := e_{M_1}(A,B) \ge \lceil \alpha h(G) n / 3\rceil$ with crossing edges $(a_i, b_i)_{i=1}^m$ ($a_i \in A, b_i \in B$). If $m \le 2$, then $2^{m-4} \le \frac{1}{4} < 1 \le \rank(\Comm_{A,B}(f_{\mathrm{3M}}))$ holds trivially since $f_{\mathrm{3M}}(0,\dots,0) = 1$. For $m \ge 3$, setting $x_{a_i} = u_i, x_{b_i} = v_i$, and $x_w = 0$ elsewhere makes $\mathrm{PAL}_{M_1} = \mathbf{1}[u=v]$. Picking one edge $e_2 \in M_2$ incident to some $a_i$ (necessarily disjoint from $b_i$) and fixing at most $2$ indices kills $\mathrm{PAL}_{M_2} \equiv 0$; picking $e_3 \in M_3$ on an unfixed index and fixing at most $2$ more kills $\mathrm{PAL}_{M_3} \equiv 0$, exposing an identity submatrix $I_{2^{m-4}}$.
 (2)~By inclusion-exclusion, $f_{\mathrm{3M}} = \sum_{\emptyset \neq I \subseteq \{1,2,3\}} (-1)^{|I|-1} \prod_{k \in I} \mathrm{PAL}_{M_k}$. Each product is the indicator that $x$ is constant on each connected component $C$ of $\bigcup_{k \in I} M_k$, whose Fourier expansion chains sequentially with exact Hankel rank $n+1$ for $|I|=1$ and $\le 2n-2$ for $|I| \ge 2$, yielding $R \le 3(n+1) + 4(2n-2) = 11n - 5$.
@@ -123,7 +119,7 @@ Let $G = M_1 \cup M_2 \cup M_3$ be any connected 3-regular graph on even $n \ge 
 
 \section{Multi-Cut Lower Bounds via Partition Rank}
 
-To show that the $M=7$ collapse of $f_{\mathrm{3M}}$ is not universal---and to obtain lower bounds against lifts covered by $M = \Theta(\sqrt{\log n})$ cuts---define the $M$-cut multi-partition rank
+To obtain lower bounds against lifts covered by $M = \Theta(\sqrt{\log n})$ cuts, define the $M$-cut multi-partition rank
 \[
   \MPRank_{M,\alpha}(f) := \min_{\substack{(A_1,B_1),\dots,(A_M,B_M) \in \mathcal{C}_\alpha \\ f = g_1 + \dots + g_M}} \max_{1 \le i \le M} \rank\bigl(\Comm_{A_i,B_i}(g_i)\bigr).
 \]
@@ -142,7 +138,7 @@ Each disjoint slice $\mathcal{U}_i := \mathcal{W}_i \setminus \bigcup_{q<i} \mat
 
 \begin{lemma}[Minimal Split-Atom Subset; Lean~4: \texttt{MinimalSplitAtom.lean}]
 \label{lem:split-atom}
-For every $M \ge 2$ and every $D \subseteq \{0,1\}^M$ that is non-constant on all $M$ coordinates, there exists $S \subseteq D$ with $2 \le |S| \le M$ that is still non-constant on all $M$ coordinates (sharp on $\{e_1,\dots,e_M\}$).
+For every $M \ge 2$ and every $D \subseteq \{0,1\}^M$ that is non-constant on all $M$ coordinates, there exists $S \subseteq D$ with $2 \le |S| \le M$ that is still non-constant on all $M$ coordinates (tight on $\{e_1,\dots,e_M\}$).
 \end{lemma}
 
 Whenever $2^M \le \alpha n - 1$, the heavy Venn atoms $D := \{\sigma \in \{0,1\}^M : |V_\sigma| \ge \tau\}$ with $\tau := \frac{\alpha n}{2^M + 1}$ are split non-trivially by all $M$ cuts. Applying Lemma~\ref{lem:split-atom} yields $2 \le d \le M$ heavy atoms $S = \{V_1,\dots,V_d\}$. Viewing $f|_z$ as a $d$-tensor on $S$, each $g_i$ splits $S$ into two non-empty blocks (so $\prank_d^\C(g_i|_z) \le \rank(\Comm_{A_i,B_i}(g_i))$), giving $\prank_d^\C(f|_z) \le M \cdot \MPRank_{M,\alpha}(f)$ for every restriction $z$ fixing variables outside $S$ as well as any subset of variables inside each $V_a$ (restricting within a coordinate takes a sub-tensor and never increases $\prank_d^\C$).
@@ -166,7 +162,7 @@ Let $k \ge 2$ be an integer, let $G = ([n], E_G)$ be a $D$-regular $(n, D, \lamb
 Let $P = \frac{1}{D}A_G$, $u_1 = \mathbf{1}_{U_1}$, $u_a = \Pi_{U_a} P u_{a-1} = c_a \mathbf{1} + w_a$ ($w_a \perp \mathbf{1}$), and $R_a := \|w_a\|_2 / (c_a \sqrt{n})$. Since $k \ge 2$, $\eta \le \frac{\beta}{4k} \le \frac{\beta}{8} < \frac{\beta}{6}$, so inductively maintaining $R_a \le 2/\sqrt{\beta}$ gives $c_a \ge (1 - \frac{2\eta}{\beta}) c_{a-1}\beta_a$; thus the number of crossing $(k-1)$-step paths satisfies $N(U_1,\dots,U_k) = D^{k-1} n c_k \ge \frac{1}{2} D^{k-1}\beta^k n$ for $\eta \le \frac{\beta}{4k}$. For each picked path $e_j$ ($k$ vertices), its $(k-1)$-ball $B_{k-1}(e_j)$ has size at most $k\sum_{t=0}^{k-1} D^t \le 2k D^{k-1}$ (for $D \ge 2$); because $U_1,\dots,U_k$ are pairwise disjoint, each vertex $w \in B_{k-1}(e_j)$ has a unique position $a \in [k]$ and participates in at most $D^{a-1}D^{k-a} = D^{k-1}$ crossing paths. Greedily picking $e_j$ and deleting all crossing paths intersecting $B_{k-1}(e_j)$ eliminates at most $2k D^{2k-2}$ paths per pick, leaving an induced matching of size $\ge N / (2k D^{2k-2}) \ge \frac{\beta^k}{4k D^{k-1}} n$.
 \end{proof}
 
-Define the explicit degree-$k$ parity and $\{0,1\}$-valued anti-monotone $k$-CNF functions on $H_k(G)$:
+Define the degree-$k$ parity and $\{0,1\}$-valued anti-monotone $k$-CNF functions on $H_k(G)$:
 \[
   f_{H_k(G)}(x) := (-1)^{\sum_{e \in E(H_k(G))} \prod_{v \in e} x_v},
   \qquad
@@ -182,8 +178,8 @@ Fix $\alpha \in (0, 1/2]$ and $M \ge 2$, and set $\beta := \frac{\alpha}{M(2^M+1
 \]
 In particular:
 \begin{enumerate}
-  \item \textbf{Explicit 3-SAT ($M = 3$) and any constant $M \ge 2$:} Unlike $f_{\mathrm{3M}}$ (which collapses at $M = 7$), for each constant $M \ge 2$ the explicit function $f_{H_M(G)}$ (and $\Phi_{H_M(G)}$) satisfies $R(\tilde{f}) \ge 2^{\Omega_{\alpha,M}(n/(2b+1))}$ against any $M$-cut lift (exponential for $b = O(1)$, super-polynomial for all $b = o(n/\log n)$).
-  \item \textbf{Growing $M = c\sqrt{\log_2 n}$ ($c < 1/\sqrt{3}$):} $m = n^{1 - 3c^2 - o(1)}$, yielding $R(\tilde{f}) \ge 2^{n^{\Omega(1)}}$ for all $b = O(n^{1 - 3c^2 - \varepsilon})$ ($\varepsilon > 0$) and $R(\tilde{f}) = n^{\omega(1)}$ for all $b = o\bigl(m / (\log n)^{3/2}\bigr)$.
+  \item For each constant $M \ge 2$, $f_{H_M(G)}$ and $\Phi_{H_M(G)}$ satisfy $R(\tilde{f}) \ge 2^{\Omega_{\alpha,M}(n/(2b+1))}$ against any $M$-cut lift (exponential for $b = O(1)$, super-polynomial for all $b = o(n/\log n)$).
+  \item For growing $M = c\sqrt{\log_2 n}$ ($c < 1/\sqrt{3}$), $m = n^{1 - 3c^2 - o(1)}$, yielding $R(\tilde{f}) \ge 2^{n^{\Omega(1)}}$ for all $b = O(n^{1 - 3c^2 - \varepsilon})$ ($\varepsilon > 0$) and $R(\tilde{f}) = n^{\omega(1)}$ for all $b = o\bigl(m / (\log n)^{3/2}\bigr)$.
 \end{enumerate}
 \end{theorem}
 \begin{proof}
@@ -193,20 +189,20 @@ Extract $S = \{V_1,\dots,V_d\}$ ($2 \le d \le M$, $|V_a| \ge \tau$) via Lemma~\r
 \begin{remark}[Scope, $M$-Dependence, and Quantitative Constants]
 Three caveats clarify the scope of Theorem~\ref{thm:multicut-lb}:
 \begin{enumerate}
-  \item \emph{Weakness of the $M$-cut model (not a $\mathsf{DET}/\mathrm{poly}$ barrier):} Both $f_{H_M(G)}$ and $\Phi_{H_M(G)}$ are products of polynomially many constant-size factors, so both have polynomial-size unrestricted commutative ABPs. Theorem~\ref{thm:multicut-lb} therefore proves a separation showing the restricted $M$-cut, $b$-alternation lift model is exponentially weaker than general commutative ABPs.
-  \item \emph{Dependence on $M$:} The hard family $H_M(G)$ depends on $M$; Theorem~\ref{thm:multicut-lb} does not rule out a small $(M+1)$-cut lift for the same function $f_{H_M(G)}$.
+  \item \emph{Separation of a restricted model (not a general ABP lower bound):} Both $f_{H_M(G)}$ and $\Phi_{H_M(G)}$ are products of polynomially many constant-size factors, so both have polynomial-size unrestricted commutative ABPs. Theorem~\ref{thm:multicut-lb} therefore separates the restricted $M$-cut, $b$-alternation lift model from general commutative ABPs.
+  \item \emph{Dependence on $M$:} The family $H_M(G)$ depends on $M$; Theorem~\ref{thm:multicut-lb} does not rule out a small $(M+1)$-cut lift for the same function $f_{H_M(G)}$.
   \item \emph{Asymptotic constants:} The explicit LPS parameters are purely asymptotic---for $M = 3$ and $\alpha = 1/2$, one needs $D \approx 1.7 \times 10^6$ and obtains $m \approx 2 \times 10^{-19} n$, which is vacuous below $n \approx 10^{20}$ (whereas Section~\ref{sec:verification} shows that induced matchings grow linearly in practice on small Margulis expanders at $n \le 900$).
 \end{enumerate}
 \end{remark}
 
 \section{Numerical and Formal Verification}
 \label{sec:verification}
-All helper lemmas and small-scale instances are verified in \texttt{maths/experiments/} (\texttt{commutator\_rank\_full\_audit.py}, \texttt{multicut\_algebra\_exp.py}, \texttt{verify\_multicut\_theorems.py}, \texttt{multiparty\_tensor\_exp.py}, \texttt{verify\_multiparty\_theorems.py}):
+All helper lemmas and small-scale instances are checked in \texttt{maths/experiments/} (\texttt{commutator\_rank\_full\_audit.py}, \texttt{multicut\_algebra\_exp.py}, \texttt{verify\_multicut\_theorems.py}, \texttt{multiparty\_tensor\_exp.py}, \texttt{verify\_multiparty\_theorems.py}):
 \begin{itemize}
   \item Exact rational verification of $f_{\mathrm{3M}}$: $R(\tilde{f}_{\mathrm{3M}}) = 20$ on $K_{3,3}$ ($n=6$) and $R = 30$ on Wagner $M_8$ ($n=8$, vs.\ upper bound $11n-5=83$).
   \item Exhaustive verification of Lemma~\ref{lem:split-atom} across all $7$ ($M=2$), $193$ ($M=3$), and $63{,}775$ ($M=4$) valid subsets $D \subseteq \{0,1\}^M$.
   \item Explicit simple Margulis--Gabber--Galil expanders~\cite{Margulis1973,GabberGalil1981} (max degree $8$ after removing self-loops/multi-edges; $n = 100, 225, 400, 900$, $k=3$): zero stray hyperedges in $V(M')$ across $5$ sampled balanced $3$-partitions per $n$, with mean induced matching sizes $\bar{m} = 2.2, 3.6, 7.2, 15.8$ (minimums $2, 3, 6, 14$, giving $\prank_3^\C \ge 2^{14}$ on all $5$ sampled partitions at $n=900$).
-  \item Lean~4.36.0 machine verification (\texttt{lake clean \&\& lake build \&\& lake env lean AxiomAudit.lean}): all helper lemmas in \texttt{MinimalSplitAtom.lean}, \texttt{SL2Diagonalization.lean}, \texttt{EulerAndAlternation.lean}, and \texttt{StutterFreeInversion.lean} compile with zero \texttt{sorry}s and only standard Lean~4 kernel axioms.
+  \item Lean~4.36.0 helper lemmas (\texttt{lake clean \&\& lake build \&\& lake env lean AxiomAudit.lean}): all helper lemmas in \texttt{MinimalSplitAtom.lean}, \texttt{SL2Diagonalization.lean}, \texttt{EulerAndAlternation.lean}, and \texttt{StutterFreeInversion.lean} compile with zero \texttt{sorry}s and only standard Lean~4 kernel axioms.
 \end{itemize}
 
 \paragraph{Code Availability and Acknowledgments.}
@@ -215,13 +211,16 @@ All Lean~4.36.0 formalization files (\texttt{maths/lean/}) and reproducible Pyth
 \begin{thebibliography}{99}
 \bibitem{AlonMaass1988} N.~Alon and W.~Maass, \emph{Meanders and their applications in lower bounds arguments}, J.~Comput.\ System Sci.\ \textbf{37}(2):118--129, 1988.
 \bibitem{AFSSV2016} M.~Anderson, M.~A.~Forbes, R.~Saptharishi, A.~Shpilka, and B.~L.~Volk, \emph{Identity testing and lower bounds for read-$k$ oblivious algebraic branching programs}, ACM Trans.\ Comput.\ Theory \textbf{10}(1):1--30, 2018 (preliminary version in CCC 2016).
-\bibitem{ArvindRaja2016} V.~Arvind and S.~Raja, \emph{Some lower bound results for set-multilinear arithmetic computations}, Chicago J.\ Theor.\ Comput.\ Sci.\ 2016:9, 2016 (see also sums of ROABPs in different variable orders).
+\bibitem{ArvindRaja2016} V.~Arvind and S.~Raja, \emph{Some lower bound results for set-multilinear arithmetic computations}, Chicago J.\ Theor.\ Comput.\ Sci.\ 2016:9, 2016.
 \bibitem{BNS1992} L.~Babai, N.~Nisan, and M.~Szegedy, \emph{Multiparty protocols, pseudorandom generators for logspace, and time-space trade-offs}, J.~Comput.\ System Sci.\ \textbf{45}(2):204--232, 1992.
 \bibitem{Beame2003} P.~Beame, M.~Saks, X.~Sun, and E.~Vee, \emph{Time-space trade-off lower bounds for randomized computation of decision problems}, J.~ACM \textbf{50}(2):154--195, 2003.
 \bibitem{BKW2026} C.~Brand, P.~Kaski, and J.~Wang, \emph{Partition rank and algebraic circuit lower bounds}, ESA 2026, LIPIcs \textbf{388}:63:1--63:13, 2026 (arXiv:2607.02241).
+\bibitem{CGMS2025} P.~Chatterjee, U.~Ghosal, P.~Mukhopadhyay, and A.~Sinhababu, \emph{IPS lower bounds for formulas and sum of ROABPs}, FSTTCS 2025 (arXiv:2507.09515).
+\bibitem{CKSS2024} P.~Chatterjee, D.~Kush, S.~Saraf, and A.~Shpilka, \emph{Lower bounds for set-multilinear branching programs}, CCC 2024, LIPIcs \textbf{300}:20:1--20:20, 2024 (arXiv:2312.15874).
 \bibitem{Fliess1974} M.~Fliess, \emph{Matrices de Hankel}, J.~Math.\ Pures Appl.\ \textbf{53}:197--222, 1974.
 \bibitem{FKS2016} M.~A.~Forbes, M.~Kumar, and R.~Saptharishi, \emph{Functional lower bounds for arithmetic circuits and connections to Boolean circuit results}, CCC 2016, LIPIcs \textbf{50}:33:1--33:19, 2016.
 \bibitem{GabberGalil1981} O.~Gabber and Z.~Galil, \emph{Explicit constructions of linear-sized superconcentrators}, J.~Comput.\ System Sci.\ \textbf{22}(3):407--420, 1981.
+\bibitem{GhosalRao2021} P.~Ghosal and B.~V.~Raghavendra~Rao, \emph{Limitations of sums of bounded read formulas and ABPs}, CSR 2021, LNCS \textbf{12730}:153--167, 2021.
 \bibitem{LLS2017} G.~Lagarde, N.~Limaye, and S.~Srinivasan, \emph{Lower bounds and PIT for non-commutative arithmetic circuits with restricted parse trees}, MFCS 2017.
 \bibitem{Lovett2019} S.~Lovett, \emph{The analytic rank of tensors and its applications}, Discrete Analysis 2019:7, 2019.
 \bibitem{LPS1988} A.~Lubotzky, R.~Phillips, and P.~Sarnak, \emph{Ramanujan graphs}, Combinatorica \textbf{8}(3):261--277, 1988.
